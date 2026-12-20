@@ -1,5 +1,5 @@
 {
- "hoy": "2026-12-19",
+ "hoy": "2026-12-20",
  "clientes": [
   "Hotel Sant Cugat (Ejemplo)",
   "Clínica Terrassa (Ejemplo)",
@@ -12,7 +12,7 @@
    "id": "PRE-2026-100",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "version": 1,
-   "fecha": "2026-12-11",
+   "fecha": "2026-12-12",
    "lineas": [
     {
      "producto": "Ascensor unifamiliar 3 paradas",
@@ -30,7 +30,7 @@
    "id": "PRE-2026-101",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "version": 2,
-   "fecha": "2026-11-16",
+   "fecha": "2026-11-17",
    "lineas": [
     {
      "producto": "Ascensor panorámico exterior",
@@ -42,9 +42,9 @@
    "estado": "Enviado",
    "canal": "email y whatsapp",
    "recordatorios": [
-    "2026-11-19",
-    "2026-11-23",
-    "2026-11-30"
+    "2026-11-20",
+    "2026-11-24",
+    "2026-12-01"
    ],
    "origen": "ejemplo"
   },
@@ -52,7 +52,7 @@
    "id": "PRE-2026-102",
    "cliente": "Clínica Terrassa (Ejemplo)",
    "version": 1,
-   "fecha": "2026-12-12",
+   "fecha": "2026-12-13",
    "lineas": [
     {
      "producto": "Plataforma vertical exterior 3 m",
@@ -70,7 +70,7 @@
    "id": "PRE-2026-103",
    "cliente": "Família Soler (Ejemplo)",
    "version": 1,
-   "fecha": "2026-11-09",
+   "fecha": "2026-11-10",
    "lineas": [
     {
      "producto": "Montacargas 300 kg",
@@ -82,9 +82,9 @@
    "estado": "Enviado",
    "canal": "email y whatsapp",
    "recordatorios": [
-    "2026-11-12",
-    "2026-11-16",
-    "2026-11-23"
+    "2026-11-13",
+    "2026-11-17",
+    "2026-11-24"
    ],
    "origen": "ejemplo"
   },
@@ -92,7 +92,7 @@
    "id": "PRE-2026-104",
    "cliente": "Família Soler (Ejemplo)",
    "version": 2,
-   "fecha": "2026-11-13",
+   "fecha": "2026-11-14",
    "lineas": [
     {
      "producto": "Ascensor unifamiliar 2 paradas",
@@ -104,9 +104,9 @@
    "estado": "Enviado",
    "canal": "email y whatsapp",
    "recordatorios": [
-    "2026-11-16",
-    "2026-11-20",
-    "2026-11-27"
+    "2026-11-17",
+    "2026-11-21",
+    "2026-11-28"
    ],
    "origen": "ejemplo"
   },
@@ -114,7 +114,7 @@
    "id": "PRE-2026-105",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "version": 1,
-   "fecha": "2026-11-17",
+   "fecha": "2026-11-18",
    "lineas": [
     {
      "producto": "Ascensor panorámico exterior",
@@ -126,9 +126,9 @@
    "estado": "Enviado",
    "canal": "email",
    "recordatorios": [
-    "2026-11-20",
-    "2026-11-24",
-    "2026-12-01"
+    "2026-11-21",
+    "2026-11-25",
+    "2026-12-02"
    ],
    "origen": "ejemplo"
   },
@@ -136,7 +136,7 @@
    "id": "PRE-2026-106",
    "cliente": "Comunitat Gran Via 40 (Ejemplo)",
    "version": 1,
-   "fecha": "2026-12-18",
+   "fecha": "2026-12-19",
    "lineas": [
     {
      "producto": "Silla salvaescaleras recta",
@@ -148,9 +148,9 @@
    "estado": "Enviado",
    "canal": "email",
    "recordatorios": [
-    "2026-12-21",
-    "2026-12-25",
-    "2027-01-01"
+    "2026-12-22",
+    "2026-12-26",
+    "2027-01-02"
    ],
    "origen": "ejemplo"
   },
@@ -158,7 +158,7 @@
    "id": "PRE-2026-107",
    "cliente": "Comunitat Gran Via 40 (Ejemplo)",
    "version": 2,
-   "fecha": "2026-11-30",
+   "fecha": "2026-12-01",
    "lineas": [
     {
      "producto": "Silla salvaescaleras curva",
@@ -170,9 +170,9 @@
    "estado": "Enviado",
    "canal": "email",
    "recordatorios": [
-    "2026-12-03",
-    "2026-12-07",
-    "2026-12-14"
+    "2026-12-04",
+    "2026-12-08",
+    "2026-12-15"
    ],
    "origen": "ejemplo"
   }
@@ -1167,28 +1167,28 @@
    "fases": [
     {
      "fase": "Ingeniería",
-     "inicio": "2026-11-29",
-     "fin": "2026-12-04"
+     "inicio": "2026-11-30",
+     "fin": "2026-12-05"
     },
     {
      "fase": "Fabricación",
-     "inicio": "2026-12-04",
-     "fin": "2026-12-19"
+     "inicio": "2026-12-05",
+     "fin": "2026-12-20"
     },
     {
      "fase": "Pintura y acabados",
-     "inicio": "2026-12-19",
-     "fin": "2026-12-24"
+     "inicio": "2026-12-20",
+     "fin": "2026-12-25"
     },
     {
      "fase": "Control de calidad",
-     "inicio": "2026-12-24",
-     "fin": "2026-12-27"
+     "inicio": "2026-12-25",
+     "fin": "2026-12-28"
     },
     {
      "fase": "Expedición",
-     "inicio": "2026-12-27",
-     "fin": "2026-12-29"
+     "inicio": "2026-12-28",
+     "fin": "2026-12-30"
     }
    ],
    "origen": "ejemplo"
@@ -1200,28 +1200,28 @@
    "fases": [
     {
      "fase": "Ingeniería",
-     "inicio": "2026-12-08",
-     "fin": "2026-12-13"
+     "inicio": "2026-12-09",
+     "fin": "2026-12-14"
     },
     {
      "fase": "Fabricación",
-     "inicio": "2026-12-13",
-     "fin": "2026-12-28"
+     "inicio": "2026-12-14",
+     "fin": "2026-12-29"
     },
     {
      "fase": "Pintura y acabados",
-     "inicio": "2026-12-28",
-     "fin": "2027-01-02"
+     "inicio": "2026-12-29",
+     "fin": "2027-01-03"
     },
     {
      "fase": "Control de calidad",
-     "inicio": "2027-01-02",
-     "fin": "2027-01-05"
+     "inicio": "2027-01-03",
+     "fin": "2027-01-06"
     },
     {
      "fase": "Expedición",
-     "inicio": "2027-01-05",
-     "fin": "2027-01-07"
+     "inicio": "2027-01-06",
+     "fin": "2027-01-08"
     }
    ],
    "origen": "ejemplo"
@@ -1233,28 +1233,28 @@
    "fases": [
     {
      "fase": "Ingeniería",
-     "inicio": "2026-12-17",
-     "fin": "2026-12-22"
+     "inicio": "2026-12-18",
+     "fin": "2026-12-23"
     },
     {
      "fase": "Fabricación",
-     "inicio": "2026-12-22",
-     "fin": "2027-01-06"
+     "inicio": "2026-12-23",
+     "fin": "2027-01-07"
     },
     {
      "fase": "Pintura y acabados",
-     "inicio": "2027-01-06",
-     "fin": "2027-01-11"
+     "inicio": "2027-01-07",
+     "fin": "2027-01-12"
     },
     {
      "fase": "Control de calidad",
-     "inicio": "2027-01-11",
-     "fin": "2027-01-14"
+     "inicio": "2027-01-12",
+     "fin": "2027-01-15"
     },
     {
      "fase": "Expedición",
-     "inicio": "2027-01-14",
-     "fin": "2027-01-16"
+     "inicio": "2027-01-15",
+     "fin": "2027-01-17"
     }
    ],
    "origen": "ejemplo"
@@ -1266,28 +1266,28 @@
    "fases": [
     {
      "fase": "Ingeniería",
-     "inicio": "2026-12-26",
-     "fin": "2026-12-31"
+     "inicio": "2026-12-27",
+     "fin": "2027-01-01"
     },
     {
      "fase": "Fabricación",
-     "inicio": "2026-12-31",
-     "fin": "2027-01-15"
+     "inicio": "2027-01-01",
+     "fin": "2027-01-16"
     },
     {
      "fase": "Pintura y acabados",
-     "inicio": "2027-01-15",
-     "fin": "2027-01-20"
+     "inicio": "2027-01-16",
+     "fin": "2027-01-21"
     },
     {
      "fase": "Control de calidad",
-     "inicio": "2027-01-20",
-     "fin": "2027-01-23"
+     "inicio": "2027-01-21",
+     "fin": "2027-01-24"
     },
     {
      "fase": "Expedición",
-     "inicio": "2027-01-23",
-     "fin": "2027-01-25"
+     "inicio": "2027-01-24",
+     "fin": "2027-01-26"
     }
    ],
    "origen": "ejemplo"
@@ -1295,7 +1295,7 @@
  ],
  "entregas": [
   {
-   "fecha": "2026-12-31",
+   "fecha": "2027-01-01",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "producto": "Ascensor unifamiliar 2 paradas",
    "orden": "OF-300",
@@ -1303,7 +1303,7 @@
    "origen": "ejemplo"
   },
   {
-   "fecha": "2027-01-09",
+   "fecha": "2027-01-10",
    "cliente": "Clínica Terrassa (Ejemplo)",
    "producto": "Ascensor unifamiliar 3 paradas",
    "orden": "OF-301",
@@ -1311,7 +1311,7 @@
    "origen": "ejemplo"
   },
   {
-   "fecha": "2027-01-18",
+   "fecha": "2027-01-19",
    "cliente": "Família Soler (Ejemplo)",
    "producto": "Ascensor panorámico exterior",
    "orden": "OF-302",
@@ -1319,7 +1319,7 @@
    "origen": "ejemplo"
   },
   {
-   "fecha": "2027-01-27",
+   "fecha": "2027-01-28",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "producto": "Plataforma vertical 1,5 m",
    "orden": "OF-303",
@@ -1332,8 +1332,8 @@
    "tarea": "Replanteo y preparación",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-01-03",
-   "fin": "2027-01-03",
+   "inicio": "2027-01-04",
+   "fin": "2027-01-04",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1341,22 +1341,13 @@
    "tarea": "Montaje mecánico",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-01-04",
-   "fin": "2027-01-06",
-   "estado": "Planificada",
-   "origen": "ejemplo"
-  },
-  {
-   "tarea": "Conexión eléctrica",
-   "cliente": "Hotel Sant Cugat (Ejemplo)",
-   "tecnico": "Marc",
-   "inicio": "2027-01-07",
+   "inicio": "2027-01-05",
    "fin": "2027-01-07",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
   {
-   "tarea": "Puesta en marcha y pruebas",
+   "tarea": "Conexión eléctrica",
    "cliente": "Hotel Sant Cugat (Ejemplo)",
    "tecnico": "Marc",
    "inicio": "2027-01-08",
@@ -1365,11 +1356,20 @@
    "origen": "ejemplo"
   },
   {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-01-09",
+   "fin": "2027-01-09",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
    "tarea": "Replanteo y preparación",
    "cliente": "Clínica Terrassa (Ejemplo)",
    "tecnico": "Laia",
-   "inicio": "2027-01-12",
-   "fin": "2027-01-12",
+   "inicio": "2027-01-13",
+   "fin": "2027-01-13",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1377,22 +1377,13 @@
    "tarea": "Montaje mecánico",
    "cliente": "Clínica Terrassa (Ejemplo)",
    "tecnico": "Laia",
-   "inicio": "2027-01-13",
-   "fin": "2027-01-15",
-   "estado": "Planificada",
-   "origen": "ejemplo"
-  },
-  {
-   "tarea": "Conexión eléctrica",
-   "cliente": "Clínica Terrassa (Ejemplo)",
-   "tecnico": "Laia",
-   "inicio": "2027-01-16",
+   "inicio": "2027-01-14",
    "fin": "2027-01-16",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
   {
-   "tarea": "Puesta en marcha y pruebas",
+   "tarea": "Conexión eléctrica",
    "cliente": "Clínica Terrassa (Ejemplo)",
    "tecnico": "Laia",
    "inicio": "2027-01-17",
@@ -1401,11 +1392,20 @@
    "origen": "ejemplo"
   },
   {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Clínica Terrassa (Ejemplo)",
+   "tecnico": "Laia",
+   "inicio": "2027-01-18",
+   "fin": "2027-01-18",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
    "tarea": "Replanteo y preparación",
    "cliente": "Família Soler (Ejemplo)",
    "tecnico": "Jordi",
-   "inicio": "2027-01-21",
-   "fin": "2027-01-21",
+   "inicio": "2027-01-22",
+   "fin": "2027-01-22",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1413,22 +1413,13 @@
    "tarea": "Montaje mecánico",
    "cliente": "Família Soler (Ejemplo)",
    "tecnico": "Jordi",
-   "inicio": "2027-01-22",
-   "fin": "2027-01-24",
-   "estado": "Planificada",
-   "origen": "ejemplo"
-  },
-  {
-   "tarea": "Conexión eléctrica",
-   "cliente": "Família Soler (Ejemplo)",
-   "tecnico": "Jordi",
-   "inicio": "2027-01-25",
+   "inicio": "2027-01-23",
    "fin": "2027-01-25",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
   {
-   "tarea": "Puesta en marcha y pruebas",
+   "tarea": "Conexión eléctrica",
    "cliente": "Família Soler (Ejemplo)",
    "tecnico": "Jordi",
    "inicio": "2027-01-26",
@@ -1437,11 +1428,20 @@
    "origen": "ejemplo"
   },
   {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Família Soler (Ejemplo)",
+   "tecnico": "Jordi",
+   "inicio": "2027-01-27",
+   "fin": "2027-01-27",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
    "tarea": "Replanteo y preparación",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-01-30",
-   "fin": "2027-01-30",
+   "inicio": "2027-01-31",
+   "fin": "2027-01-31",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1449,8 +1449,8 @@
    "tarea": "Montaje mecánico",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-01-31",
-   "fin": "2027-02-02",
+   "inicio": "2027-02-01",
+   "fin": "2027-02-03",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1458,8 +1458,8 @@
    "tarea": "Conexión eléctrica",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-02-03",
-   "fin": "2027-02-03",
+   "inicio": "2027-02-04",
+   "fin": "2027-02-04",
    "estado": "Planificada",
    "origen": "ejemplo"
   },
@@ -1467,8 +1467,8 @@
    "tarea": "Puesta en marcha y pruebas",
    "cliente": "Restaurant El Vallès (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-02-04",
-   "fin": "2027-02-04",
+   "inicio": "2027-02-05",
+   "fin": "2027-02-05",
    "estado": "Planificada",
    "origen": "ejemplo"
   }
