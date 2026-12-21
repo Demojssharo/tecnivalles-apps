@@ -398,6 +398,9 @@ function aplicarTipos(aj) {
   Object.entries(g).forEach(([id, t]) => { if (id === 'direccion' || !t || !t.nombre) return; PERFILES[id] = { ...(PERFILES[id] || { vistas: [], capac: [], roles: [] }), ...t }; });
   TIPOS_ASIGNADOS = jsonDe(aj?.usuarios_tipo);
 }
+// El montador del usuario; dirección, al «ver como Operario», elige a qué montador suplanta (solo vista, sus datos reales).
+let SIM_MONTADOR = null; try { SIM_MONTADOR = sessionStorage.getItem('tv-vercomo-montador'); } catch {}
+const yoMontador = () => (D.montadores || []).find(a => a.usuario === USUARIO.id) || (USUARIO.simulado && SIM_MONTADOR ? (D.montadores || []).find(a => a.nombre === SIM_MONTADOR) : null);
 const soloLoSuyo = () => (USUARIO.perfiles || []).length && USUARIO.perfiles.every(p => PERFILES[p]?.soloLoSuyo);
 // Comercial que lleva un expediente: el de la visita; si no, quien hizo la visita, la oferta o el pedido.
 const comercialExp = e => e.v?.comercial || e.v?.owner || e.q?.owner || e.so?.owner || '';
@@ -4094,7 +4097,7 @@ function vControl() {
 function formHoras(tid) {
   const t0 = tid && D.proyectos.flatMap(p => p.tareas).find(x => x.name === tid);
   const obras = D.proyectos.filter(p => p.status === 'Open' && p.tareas.length);
-  const s = { obra: t0?.project || st.proyCtl || '', tarea: t0?.name || '', quien: t0?.tecnico || (D.montadores || []).find(a => a.usuario === USUARIO.id)?.nombre || '', horas: 0 };
+  const s = { obra: t0?.project || st.proyCtl || '', tarea: t0?.name || '', quien: t0?.tecnico || yoMontador()?.nombre || '', horas: 0 };
   const chips = (k, xs, cls = '') => `<div class="chips ${cls}">${xs.map(([v, txt]) => `<button type="button" class="chip ${s[k] === v ? 'on' : ''}" data-hsel="${k}" data-hval="${esc(v)}">${txt}</button>`).join('')}</div>`;
   const pinta = () => {
     const p = D.proyectos.find(x => x.name === s.obra), t = p?.tareas.find(x => x.name === s.tarea), nuevo = (t?.horas_reales || 0) + s.horas, v = pct(nuevo, t?.expected_time || 0);
@@ -4434,7 +4437,7 @@ function vIndicadoresMontaje() {
 }
 // Mis montajes: la pantalla del montador en el móvil. Confirma inicio y fin; las fechas reales mueven el tablero y los hitos de facturación.
 function vMisMontajes() {
-  const yo = (D.montadores || []).find(a => a.usuario === USUARIO.id), todos = !yo && (puede('ajustes') || USUARIO.perfiles.includes('proyectos') || USUARIO.perfiles.includes('comercial'));
+  const yo = yoMontador(), todos = !yo && (puede('ajustes') || USUARIO.perfiles.includes('proyectos') || USUARIO.perfiles.includes('comercial'));
   const nom = yo ? yo.nombre : st.mmont || '', ts = D.proyectos.filter(p => p.status !== 'Cancelled' && !p.sin_montaje).flatMap(p => { const { f1, f2 } = fasesDe(p); return [f1, f2].filter(t => t && t.tecnico && t.exp_start_date).map(t => ({ p, t })); })
     .filter(({ t }) => (!nom || t.tecnico === nom) && (!t.act_end_date || f10(t.act_end_date) >= masDias(hoy, -7))).sort((a, b) => f10(a.t.exp_start_date).localeCompare(f10(b.t.exp_start_date)));
   if (!yo && !todos) return `<h1>Mis montajes</h1><p class="vacio">Tu usuario no está enlazado a ningún montador. Pide a dirección que lo enlace en Ajustes → Montadores y parámetros.</p>`;
@@ -4760,7 +4763,7 @@ function bandejaHoy() {
   // Impagados: facturas vencidas a las que toca dar el siguiente paso de reclamación.
   if (fin) vencidas().filter(tocaReclamar).forEach(f => add('Impagado', f.dias > 60 ? 'red' : 'amb', `<b>${esc(sinDemo(f.customer))}</b> — ${eur(f.outstanding_amount)} vencidos hace ${f.dias} días${f.reclamacion_nivel ? ' · último: ' + esc(f.reclamacion_nivel) : ' · sin reclamar'}`, fmt(f.due_date), `<button data-reclamar="${esc(f.name)}">${esc((siguientePaso(f) || '').replace(/^\d · /, ''))}</button>`, f.dias > 60 ? 1 : 3));
   // Reparaciones: sin cita, citas de hoy y hechas sin facturar; material del almacén de repuestos bajo mínimo.
-  if (puedeVer('reparaciones')) { const R = D.reparaciones || [], yoM = (D.montadores || []).find(a => a.usuario === USUARIO.id)?.nombre;
+  if (puedeVer('reparaciones')) { const R = D.reparaciones || [], yoM = yoMontador()?.nombre;
     R.filter(r => r.estado === 'Pendiente de cita' && (!yoM || r.tecnico === yoM)).forEach(r => add('Reparación', diasDesde(r.creation) > 2 ? 'red' : 'amb', `<b>${esc(sinDemo(r.nombre))}</b> — sin cita${r.averia ? ': ' + esc(String(r.averia).slice(0, 80)) : ''}`, fmt(r.creation), `<button data-repcita="${esc(r.name)}">Dar cita</button>`, 3));
     R.filter(r => ['Citada', 'En curso'].includes(r.estado) && (r.fecha_cita || '').slice(0, 10) <= hoy && (!yoM || r.tecnico === yoM)).forEach(r => add('Reparación', (r.fecha_cita || '').slice(0, 10) < hoy ? 'red' : '', `<b>${esc(sinDemo(r.nombre))}</b> — cita ${fmtHora(r.fecha_cita)}${r.tecnico ? ' · ' + esc(r.tecnico) : ''}`, '', `<button class="pri" data-repparte="${esc(r.name)}">Parte</button>`, 2));
     if (fin) R.filter(r => r.estado === 'Hecha' && r.cobrar && !r.factura).forEach(r => add('Facturar', 'amb', `<b>${esc(sinDemo(r.nombre))}</b> — reparación hecha sin facturar`, '', `<button data-repfac="${esc(r.name)}">Preparar factura</button>`, 3));
@@ -5773,15 +5776,17 @@ async function iniciar() {
   $('#tv-user').textContent = USUARIO.nombre || u;
   $('#tv-perfil').innerHTML = 'Perfil: ' + USUARIO.perfiles.map(p => esc(PERFILES[p].nombre)).join(' + ') + ' · datos en directo de ERPNext.' + (USUARIO.puedeSimular ? `<label style="display:block;margin-top:6px">Ver como<select data-vercomo style="margin-top:2px">${Object.entries(PERFILES).map(([k, v]) => `<option value="${k}" ${(USUARIO.simulado || 'direccion') === k ? 'selected' : ''}>${esc(v.nombre)}</option>`).join('')}</select></label>` : '');
   if (CANAL === 'pruebas' && (USUARIO.perfiles || []).length) document.body.insertAdjacentHTML('beforeend', `<a href="${RUTA_APP}?canal=produccion" style="position:fixed;right:12px;bottom:12px;z-index:60;background:#fde68a;color:#713f12;padding:6px 12px;border-radius:999px;font:600 12px system-ui;text-decoration:none">Versión de pruebas · volver a producción</a>`);
-  if (USUARIO.simulado) { const b = document.createElement('div'); b.className = 'aviso'; b.style.cssText = 'position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;margin:0;padding:6px 14px'; b.innerHTML = `Viendo la app como <b>${esc(PERFILES[USUARIO.simulado].nombre)}</b> · <button class="lnk" data-vercomo-salir>volver a Dirección</button>`; document.body.append(b);
-    b.querySelector('[data-vercomo-salir]').addEventListener('click', () => { try { sessionStorage.removeItem('tv-vercomo'); } catch {} location.reload(); }); }
+  if (USUARIO.simulado) { const b = document.createElement('div'); b.className = 'aviso'; b.style.cssText = 'position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:50;margin:0;padding:6px 14px'; b.innerHTML = `Viendo la app como <b>${esc(PERFILES[USUARIO.simulado].nombre)}</b>${USUARIO.simulado === 'tecnico' ? ` · montador <select data-vercomo-mont><option value="">— elige —</option></select>` : ''} · <button class="lnk" data-vercomo-salir>volver a Dirección</button>`;
+    b.querySelector('[data-vercomo-mont]')?.addEventListener('change', e => { try { sessionStorage.setItem('tv-vercomo-montador', e.target.value); } catch {} location.reload(); }); document.body.append(b);
+    b.querySelector('[data-vercomo-salir]').addEventListener('click', () => { try { sessionStorage.removeItem('tv-vercomo'); sessionStorage.removeItem('tv-vercomo-montador'); } catch {} location.reload(); }); }
   document.querySelector('[data-vercomo]')?.addEventListener('change', e => { try { sessionStorage.setItem('tv-vercomo', e.target.value); } catch {} location.hash = ''; location.reload(); });
   const h = location.hash.slice(1);
   st.vista = (h && VISTAS.some(v => v[0] === h)) ? h : (esCatalogo() ? 'home' : 'panel');
   if (!h && USUARIO.empleado && !esCatalogo()) st.vista = vistaInicial();
   if (!puedeVer(st.vista)) st.vista = vistaInicial();
   pintar();
-  try { await cargar(); } catch (e) { $('#tv-main').innerHTML = `<h1>No se pudieron cargar los datos</h1><p class="lead">${esc(e.message)}</p><button data-act="recargar">Reintentar</button>`; return; }
+  try { await cargar();
+    const sm = document.querySelector('[data-vercomo-mont]'); if (sm) sm.insertAdjacentHTML('beforeend', (D.montadores || []).filter(a => a.activo !== 0).map(a => `<option ${a.nombre === SIM_MONTADOR ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')); } catch (e) { $('#tv-main').innerHTML = `<h1>No se pudieron cargar los datos</h1><p class="lead">${esc(e.message)}</p><button data-act="recargar">Reintentar</button>`; return; }
   pintar();
   const esGestion = puede('finanzas') || USUARIO.perfiles.includes('comercial');
   if (esGestion) sincronizarHome().then(n => { if (n) pintar(); }).catch(e => console.warn('Home', e));
