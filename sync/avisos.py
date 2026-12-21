@@ -11,7 +11,8 @@ Equipo (a las 8, 14 y 16 h):
   operario   a las 8 h, el montaje que le toca hoy
 
 Todo se configura en la app: Ajustes → Mensajes y avisos (TV Ajustes: plantillas_mensajes, avisos_config).
-En «modo prueba» los emails de clientes van a email_direccion con el destinatario real en el asunto.
+En «modo prueba» todos los emails (clientes y empleados) van a email_direccion con el destinatario real en el asunto;
+solo los alias de prueba de esa dirección (nombre+algo@) reciben los avisos de empleado directamente.
 Cada envío se apunta en avisos_enviados para no repetirlo, y queda en la línea de tiempo del documento en ERPNext.
 
 Variables: ERPNEXT_URL, ERPNEXT_API_KEY, ERPNEXT_API_SECRET. Opcional: FORZAR_HORA (pruebas), SOLO_MOSTRAR=1 (no envía).
@@ -140,7 +141,14 @@ def main():
             log.append(f"sin email: {clave}")
             return
         real = para
-        if cliente and prueba:
+        # En modo prueba no sale nada a nadie más: clientes y empleados van a email_direccion (o a sus alias «+» de prueba).
+        def es_alias(e):
+            if not (e and dir_email and "@" in e and "@" in dir_email):
+                return False
+            u, d = e.lower().split("@", 1); u0, d0 = dir_email.lower().split("@", 1)
+            return d == d0 and u.split("+")[0] == u0 and not cliente
+        redirigido = prueba and not es_alias(para) and para != dir_email
+        if redirigido:
             para, asunto = dir_email, f"[PRUEBA · para {real}] {asunto}"
         datos = {"recipients": para, "subject": asunto, "content": html(cuerpo), "send_email": 1, "communication_medium": "Email"}
         if ref:
@@ -152,7 +160,7 @@ def main():
         else:
             api("POST", "/api/method/frappe.core.doctype.communication.email.make", json=datos)
         enviados[clave] = hoy.isoformat()
-        log.append(f"{clave} → {real}{' (prueba)' if cliente and prueba else ''}")
+        log.append(f"{clave} → {real}{' (prueba → ' + para + ')' if redirigido else ''}")
 
     def plantilla(k, datos):
         p = plant[k]
