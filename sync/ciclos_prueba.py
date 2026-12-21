@@ -328,9 +328,12 @@ def comprobar(datos, base):
 # ---------------------------------------------------------------- borrado
 def borrar():
     log("\n== Borrado de los ciclos ==")
-    clis = [x["name"] for x in lista("Customer", ["name"], [["customer_name", "like", f"Ciclo %{MARCA}"]], limite=0)]
-    sups = [x["name"] for x in lista("Supplier", ["name"], [["supplier_name", "like", f"% ciclos {MARCA}"]], limite=0)]
-    obras = [x["name"] for x in lista("Project", ["name"], [["project_name", "like", f"Ciclo %{MARCA}"]], limite=0)]
+    # Solo los nombres exactos que crea este script (nunca por parecido: hay otros datos de prueba con nombres similares)
+    CLIS = [f"Ciclo 1 · Ascensor Sabadell {MARCA}", f"Ciclo 2 · Plataformas Terrassa {MARCA}", f"Ciclo 3 · Reparación Sitges {MARCA}"]
+    SUPS = [f"{x} ciclos {MARCA}" for x in ("Cabinas", "Montajes", "Transportes", "Motores")]
+    clis = [x["name"] for x in lista("Customer", ["name"], [["customer_name", "in", CLIS]], limite=0)]
+    sups = [x["name"] for x in lista("Supplier", ["name"], [["supplier_name", "in", SUPS]], limite=0)]
+    obras = [x["name"] for x in lista("Project", ["name"], [["project_name", "in", CLIS]], limite=0)]
     log("clientes", clis, "proveedores", sups, "obras", obras)
     partes = clis + sups
     # Que al borrar un documento anulado se borren también sus asientos (y se deja como estaba al acabar)
