@@ -98,8 +98,9 @@ def cobro(dt, dn, importe, cuenta, ref):
     # Repartir el importe en las referencias (el exceso queda como anticipo sin asignar)
     resto = importe
     for r in pe.get("references", []):
-        r["allocated_amount"] = min(resto, r.get("outstanding_amount") or r.get("allocated_amount") or 0)
-        resto -= r["allocated_amount"]
+        deuda = pendiente(r["reference_doctype"], r["reference_name"]) if r["reference_doctype"] in ("Sales Invoice", "Purchase Invoice") else float(r.get("allocated_amount") or 0)
+        r["allocated_amount"] = round(min(resto, deuda), 2)
+        resto = round(resto - r["allocated_amount"], 2)
     return insertar(pe)
 
 
@@ -140,11 +141,16 @@ def salida(c, alm, pr, lineas):
                      "items": [{"item_code": i, "qty": q, "s_warehouse": alm, "expense_account": c["gasto"], "cost_center": c["cc"], "project": pr} for i, q in lineas]})
 
 
+def montador():
+    ya = lista("Employee", ["name"], [["employee_name", "=", f"Montador ciclos {MARCA}"]], limite=1)
+    if ya:
+        return ya[0]["name"]
+    return insertar({"doctype": "Employee", "first_name": "Montador ciclos", "last_name": MARCA, "company": EMPRESA, "status": "Active",
+                     "gender": "Male", "date_of_birth": "1990-01-01", "date_of_joining": "2026-01-01"}, enviar=False)["name"]
+
+
 def horas(pr, h, coste):
-    emp = lista("Employee", ["name"], [["company", "=", EMPRESA], ["status", "=", "Active"]], limite=1)
-    if not emp:
-        log("  (sin empleado activo: no se apuntan horas)")
-        return None
+    emp = [{"name": montador()}]
     ini = datetime.combine(date.today(), datetime.min.time()) + timedelta(hours=8)
     return insertar({"doctype": "Timesheet", "company": EMPRESA, "employee": emp[0]["name"], "parent_project": pr,
                      "time_logs": [{"activity_type": "Trabajo en obra", "from_time": ini.strftime("%Y-%m-%d %H:%M:%S"), "hours": h, "project": pr, "is_billable": 0, "costing_rate": coste}]})
@@ -359,7 +365,8 @@ def borrar():
             api("DELETE", f"/api/resource/{dt}/{n}"); borrados += 1
         except RuntimeError as e:
             log(f"  ✘ no se pudo borrar {dt} {n}: {str(e)[:200]}")
-    for dt, ns in (("Project", obras), ("Customer", clis), ("Supplier", sups)):
+    emps = [x["name"] for x in lista("Employee", ["name"], [["employee_name", "=", f"Montador ciclos {MARCA}"]], limite=0)]
+    for dt, ns in (("Project", obras), ("Customer", clis), ("Supplier", sups), ("Employee", emps)):
         for n in ns:
             try:
                 api("DELETE", f"/api/resource/{dt}/{n}"); borrados += 1
