@@ -4819,7 +4819,6 @@ function resultadosBusqueda(q) {
 }
 const haceTxt = d => { if (!d) return ''; const s = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000)); return s < 60 ? `hace ${s} s` : s < 3600 ? `hace ${Math.round(s / 60)} min` : d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); };
 const barraSuperior = () => (CANAL === 'pruebas' ? `<div class="aviso-pruebas">Estás en la <b>versión de pruebas</b> de la app: lo que hagas se guarda en los datos reales de ERPNext. <a href="?canal=produccion">Volver a la versión normal</a></div>` : '') + `<div class="topb"><button class="hamb" data-act="menu">☰ Menú</button><button class="hamb" data-act="bot">💬 Asistente</button>
-   <nav aria-label="ERPNext" class="nav-erp"><a href="/desk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>ERPNext completo</a></nav>
   <div class="bq"><label for="tv-bq" class="vh">Buscar</label><input id="tv-bq" data-busca autocomplete="off" placeholder="Buscar cliente, pedido, factura u obra" value="${esc(st.bq || '')}"><span class="kbd">⌘K</span><div class="bq-res" ${st.bq && st.bqAbierto ? '' : 'hidden'}>${st.bqAbierto ? resultadosBusqueda(st.bq) : ''}</div></div>
   <span class="fresco"><i></i><span id="tv-fresco">Actualizado ${haceTxt(D.actualizado)}</span></span></div>`;
 // Detección de cambios: cada minuto mira la última modificación de los documentos clave; si algo cambió en ERPNext, recarga sin perder la vista.
@@ -5852,6 +5851,7 @@ async function iniciar() {
    <nav aria-label="Secciones">${GRUPOS.map(([g, t, d, vs]) => [g, t, d, vs.filter(puedeVer)]).filter(x => x[3].length).map(([g, t, d, vs]) => `<a href="#${vs[0]}" data-v="${vs[0]}" data-g="${g}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')}
 </nav>
    <button id="tv-bot-btn" type="button" aria-label="Abrir asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Asistente</button>
+   <nav aria-label="ERPNext" class="nav-erp"><a href="/desk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>ERPNext completo</a></nav>
    <div class="pie"><span id="tv-user"></span><span id="tv-perfil">Todo se lee y guarda en ERPNext en directo.</span></div></aside>
    <main id="tv-main" tabindex="-1"></main>`;
   eventos();
