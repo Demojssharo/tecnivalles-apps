@@ -4042,11 +4042,13 @@ function vControl() {
         ${o.prev ? `<small style="color:var(--mut)">Sus fases: previsto frente a real</small>${bala(o.real, o.prev, Math.max(o.real, o.prev))}<small>${fmtN(o.real)} h reales de ${fmtN(o.prev)} h previstas</small>` : ''}</div>`; }).join('')}</div>` : '<p class="vacio">Nadie ha apuntado horas en este periodo. Usa «Registrar horas».</p>';
   } else if (M === 'mat') {
     // Materiales por unidades: lo pedido para la obra frente a lo recibido y a lo que ha salido del almacén hacia ella.
+    if (!D.stock) cargarStock().then(pintar).catch(() => { D.stock = []; });
+    const esStock = c => !D.stock || !D.stock.length || D.stock.some(i => i.item_code === c); // solo artículos con stock: los servicios no se reciben ni se entregan
     const obras = ps.filter(p => (p.compras || []).length || (p.salidasMaterial || []).length || p.entrega);
     const bloques = obras.map(p => { const m = {}, it = (c, n) => m[c] = m[c] || { c, n, ped: 0, rec: 0, ent: 0, u: '' };
       (p.compras || []).filter(po => po.docstatus === 1).forEach(po => { (po.lineas || []).forEach(l => { const x = it(l.item_code, l.item_name); x.ped += l.qty || 0; x.u = l.uom || x.u; }); (po.lineasRec || []).forEach(l => { it(l.item_code, l.item_name).rec += l.qty || 0; }); });
       [p.entrega, ...(p.salidasMaterial || [])].filter(Boolean).forEach(se => (se.lineas || []).forEach(l => { const x = it(l.item_code, l.item_name); x.ent += l.qty || 0; x.u = x.u || l.uom; }));
-      const xs = Object.values(m).filter(x => x.ped || x.ent);
+      const xs = Object.values(m).filter(x => (x.ped || x.ent) && esStock(x.c));
       return { p, xs, extra: xs.filter(x => x.ent > x.ped + 0.001), falta: xs.filter(x => x.ped && x.rec < x.ped - 0.001) }; }).filter(b => b.xs.length)
       .sort((a, b) => b.extra.length - a.extra.length || b.falta.length - a.falta.length);
     cuerpo = bloques.length ? bloques.map(({ p, xs, extra, falta }) => `<details class="sec" ${extra.length ? 'open' : ''}><summary><b>${esc(sinDemo(p.customer || p.name))}</b> <small style="color:var(--mut)">${xs.length} artículo(s)${extra.length ? ` · <span style="color:var(--red)">${extra.length} con más consumo del pedido</span>` : ''}${falta.length ? ` · ${falta.length} sin recibir del todo` : ''}</small></summary>
