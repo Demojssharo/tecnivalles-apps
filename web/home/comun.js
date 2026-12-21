@@ -15,7 +15,7 @@
     var body = new URLSearchParams({ web_form: 'solicitud-tecni-vallès', data: JSON.stringify(datos) });
     return fetch('/api/method/frappe.website.doctype.web_form.web_form.accept', {
       method: 'POST', credentials: 'same-origin',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': window.__tvcsrf || '' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': (window.frappe && frappe.csrf_token && frappe.csrf_token !== 'None') ? frappe.csrf_token : (window.__tvcsrf || '') },
       body: body
     }).then(function (r) { if (!r.ok) throw new Error('No se pudo enviar'); return r.json(); });
   };

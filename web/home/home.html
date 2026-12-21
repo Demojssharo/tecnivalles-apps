@@ -948,7 +948,7 @@ div.wp-block-button.negre .wp-block-button__link.wp-element-button{
 </div></div>
 <div aria-hidden="true" class="wp-block-spacer" style="height:100px"></div>
 <div class="wp-block-buttons is-content-justification-left is-layout-flex wp-container-core-buttons-is-layout-63375db1 wp-block-buttons-is-layout-flex">
-<div class="wp-block-button is-style-fill te-llamamos lnk_tellamamos_bottom pum-trigger"><a class="wp-block-button__link has-background has-text-align-center wp-element-button" style="background-color:#e31e2a"><i class="fas fa-phone-flip"></i> <strong>¿Tienes dudas?</strong><br/>Nosotros te llamamos</a></div>
+<div class="wp-block-button is-style-fill te-llamamos lnk_tellamamos_bottom pum-trigger"><a class="wp-block-button__link has-background has-text-align-center wp-element-button" href="#contacto" style="background-color:#e31e2a"><i class="fas fa-phone-flip"></i> <strong>¿Tienes dudas?</strong><br/>Nosotros te llamamos</a></div>
 </div>
 </div></div></div>
 </div></article></main></div></div><div class="footer-widgets" id="genesis-footer-widgets"><h2 class="genesis-sidebar-title screen-reader-text">Footer</h2><div class="wrap"><div class="widget-area footer-widgets-1 footer-widget-area"><section class="widget_text widget widget_custom_html" id="custom_html-3"><div class="widget_text widget-wrap"><div class="textwidget custom-html-widget"> <div class="ekomi-widget-container ekomi-widget-sf14663460b7518a8ae38" id="widget-container" style=""></div>
@@ -1085,7 +1085,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     var body = new URLSearchParams({ web_form: 'solicitud-tecni-vallès', data: JSON.stringify(datos) });
     return fetch('/api/method/frappe.website.doctype.web_form.web_form.accept', {
       method: 'POST', credentials: 'same-origin',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': window.__tvcsrf || '' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': (window.frappe && frappe.csrf_token && frappe.csrf_token !== 'None') ? frappe.csrf_token : (window.__tvcsrf || '') },
       body: body
     }).then(function (r) { if (!r.ok) throw new Error('No se pudo enviar'); return r.json(); });
   };
