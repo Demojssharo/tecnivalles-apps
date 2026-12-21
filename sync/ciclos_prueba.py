@@ -192,6 +192,18 @@ def abono_compra(pi):
     return insertar(d)
 
 
+def cobro_con_abono(si, ab, cuenta, ref):
+    """Cobra el resto de una factura descontando su abono en el mismo cobro (el abono queda aplicado a la factura)."""
+    deuda, credito = pendiente("Sales Invoice", si), pendiente("Sales Invoice", ab)
+    neto = round(deuda + credito, 2)
+    pe = m("erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry", dt="Sales Invoice", dn=si, party_amount=neto, bank_account=None)
+    pe.update({"paid_to": cuenta, "paid_amount": neto, "received_amount": neto, "reference_no": ref, "reference_date": HOY, "posting_date": HOY})
+    pe.pop("paid_to_account_currency", None)
+    pe["references"] = [{"reference_doctype": "Sales Invoice", "reference_name": si, "allocated_amount": deuda},
+                        {"reference_doctype": "Sales Invoice", "reference_name": ab, "allocated_amount": credito}]
+    return insertar(pe)
+
+
 def pendiente(dt, dn):
     return float(leer(dt, dn)["outstanding_amount"])
 
@@ -258,7 +270,7 @@ def ciclo3(c):
     si = factura_suelta(c, cli, pr, [("TV-REP", 1, 3 * 45 + 640 * 1.3)], anticipos=False); log("factura reparación", si["name"], si["grand_total"])
     c1 = cobro("Sales Invoice", si["name"], round(si["grand_total"] * .5, 2), c["banco"], "C3-COBRO-50"); log("cobro 50 % por banco", c1["name"])
     ab = abono_venta(si["name"], .2); log("abono 20 % por queja", ab["name"], ab["grand_total"])
-    c2 = cobro("Sales Invoice", si["name"], pendiente("Sales Invoice", si["name"]), c["caja"], "C3-CAJA"); log("resto en caja", c2["name"])
+    c2 = cobro_con_abono(si["name"], ab["name"], c["caja"], "C3-CAJA"); log("resto en caja (descontado el abono)", c2["name"], c2["paid_amount"])
     return {"clientes": [cli], "proveedores": [sup], "obras": [pr]}
 
 
@@ -325,8 +337,11 @@ def comprobar(datos, base):
     ok(abs(d472 - iva_c) < 0.02, f"IVA soportado (472): {d472:.2f} € = IVA de las facturas de compra {iva_c:.2f} €")
     for pr in datos["obras"]:
         p = leer("Project", pr)
-        log(f"  Obra {p['project_name']}: ventas {float(p.get('total_billed_amount') or 0):,.2f} · compras {float(p.get('total_purchase_cost') or 0):,.2f} · "
-            f"material {float(p.get('total_consumed_material_cost') or 0):,.2f} · horas {float(p.get('total_costing_amount') or 0):,.2f} · margen {float(p.get('gross_margin') or 0):,.2f}")
+        gl = lista("GL Entry", ["account", "debit", "credit"], [["project", "=", pr], ["is_cancelled", "=", 0]], limite=0)
+        ing = sum(float(g["credit"]) - float(g["debit"]) for g in gl if g["account"].startswith("7"))
+        gas = sum(float(g["debit"]) - float(g["credit"]) for g in gl if g["account"].startswith("6"))
+        hrs = float(p.get("total_costing_amount") or 0)
+        log(f"  Obra {p['project_name']}: ingresos {ing:,.2f} · gastos {gas:,.2f} · horas {hrs:,.2f} · margen {ing - gas - hrs:,.2f} €")
     return ok_total
 
 
