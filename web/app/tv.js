@@ -237,7 +237,7 @@ const CAMPOS_HOME = ['name', 'item', 'item_name', 'familia', 'zona', 'precio', '
 const CAMPOS_SOL = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid', 'referrer', 'landing_page', 'name', 'tipo', 'producto', 'producto_nombre', 'cantidad', 'estado', 'nombre', 'telefono', 'email', 'direccion', 'poblacion', 'fecha_preferida', 'notas', 'cliente', 'oportunidad', 'oferta', 'pedido', 'owner', 'creation'];
 function homeIncrustada() { try { const e = document.getElementById('tv-home-data'); return e ? JSON.parse(e.textContent) : null; } catch { return null; } }
 async function homeDesdeServidor() {
-  // La página /home lleva los productos publicados incrustados (así los ve también quien no ha entrado).
+  // La página /productos lleva los productos publicados incrustados (así los ve también quien no ha entrado).
   try { const t = await (await fetch(RUTA_CAT, { credentials: 'omit', headers: { Accept: 'text/html' } })).text(); const m = t.match(/<script type="application\/json" id="tv-home-data">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]) : null; } catch { return null; }
 }
 async function cargarComprador() {
@@ -264,8 +264,8 @@ async function sincronizarHome() {
 }
 const PAGINA_HOME = 'tecni-vallès-·-home';
 // ---------------------------------------------------------------- versiones: producción fija en el ERP, pruebas desde GitHub
-// Rutas públicas de la app (las antiguas /tv y /home redirigen a estas).
-const RUTA_APP = '/operativa', RUTA_CAT = '/productos', esCatalogo = () => ['/productos', '/home'].includes(location.pathname.replace(/\/$/, ''));
+// Rutas públicas de la app (la antigua /tv redirige a /operativa; /home y /home-* son las páginas web públicas).
+const RUTA_APP = '/operativa', RUTA_CAT = '/productos', esCatalogo = () => ['/productos'].includes(location.pathname.replace(/\/$/, ''));
 const SRC_PRUEBAS = 'https://demojssharo.github.io/tecnivalles-apps/app/tv.js';
 const SRC_ACTUAL = (document.currentScript && document.currentScript.src) || [...document.scripts].map(x => x.src).find(x => /\/tv(-v[^/]*)?\.js/.test(x)) || '';
 const CANAL = (window.__tvCanal === 'pruebas' || /github\.io/.test(SRC_ACTUAL)) ? 'pruebas' : 'produccion';
@@ -276,7 +276,7 @@ const cargador = (url, tst = '') => `(function(){var p='${url}',t='${tst}',c='';
 const fijadaDe = js => ((js || '').match(/var p='([^']*)'/) || [])[1] || '';
 const pruebasDe = js => ((js || '').match(/[,\s]t='([^']*)'/) || [])[1] || '';
 async function publicarHome() {
-  // Incrusta en la página web /home los productos publicados (solo datos de escaparate) para visitantes sin cuenta.
+  // Incrusta en la página web /productos los productos publicados (solo datos de escaparate) para visitantes sin cuenta.
   const datos = D.home.filter(h => h.publicado).map(h => Object.fromEntries(CAMPOS_HOME.map(k => [k, h[k]])));
   const json = JSON.stringify(datos).replace(/</g, '\\u003c').replace(/\{\{/g, '{ {').replace(/\{%/g, '{ %');
   const html = `<div style="padding:40px;font:16px sans-serif">Cargando…</div><script type="application/json" id="tv-home-data">${json}</script>`;
@@ -1013,7 +1013,7 @@ function vUsuarios() {
   const g = (D.loginGoogle || []).find(x => /google/i.test(x.name || x.provider_name) && x.enable_social_login);
   const fila = (u, tipo) => `<tr><td><b>${esc(u.full_name || u.name)}</b><br><small style="color:#666">${esc(u.name)}</small></td><td>${tipo === 'e' ? tiposDeUsuario(u) : 'Comprador'}</td><td>${u.last_login ? fmt(u.last_login, { day: 'numeric', month: 'short', year: 'numeric' }) : '<span class="tag mut">nunca</span>'}</td>
     <td>${u.enabled ? '<span class="tag ok">Activo</span>' : '<span class="tag mut">Desactivado</span>'}</td><td style="white-space:nowrap">${tipo === 'e' && puede('ajustes') ? `<button class="lnk" data-tipou="${esc(u.name)}">Tipo</button> · ` : ''}<button class="lnk" data-uact="${u.enabled ? 'off' : 'on'}" data-u="${esc(u.name)}">${u.enabled ? 'Desactivar' : 'Activar'}</button> · <a href="${erp('user/' + encodeURIComponent(u.name))}" target="_blank" rel="noopener">Contraseña y detalle ↗</a></td></tr>`;
-  return `<h1>Usuarios</h1><p class="lead">Quién entra y qué ve. Los empleados entran por <b>/operativa</b> con su usuario; los compradores registrados por <b>/home</b>. Cualquier visitante puede pedir visita, oferta, comprar o «Te llamamos» desde /home sin registrarse.</p>
+  return `<h1>Usuarios</h1><p class="lead">Quién entra y qué ve. Los empleados entran por <b>/operativa</b> con su usuario; los compradores registrados por <b>/productos</b>. Cualquier visitante puede pedir visita, oferta, comprar o «Te llamamos» desde /home sin registrarse.</p>
   ${D.errUsuarios ? `<p class="aviso">No tienes permiso para gestionar usuarios (${esc(D.errUsuarios)}). Pídeselo a un administrador.</p>` : ''}
   <details class="ayuda"><summary>ⓘ Acceso seguro de los empleados</summary><ul>
    <li><b>Verificación en dos pasos</b> (código del móvil al entrar): ${D.seguridad ? (D.seguridad.dosPasos ? '<span class="tag ok">activada</span>' : '<span class="tag red">desactivada</span>') : 'sin datos'}. Se activa en ERPNext → Ajustes del sistema; aplica a todos los empleados.</li>
@@ -1043,7 +1043,7 @@ function formEmpleado() {
 // ---------------------------------------------------------------- AYUDA
 const AYUDA_CAMPOS = {
   vende: 'Marcado: el producto se puede poner en ofertas y pedidos, y publicar en la home. Desmarcado: es un material o servicio interno (por ejemplo, un componente de una lista de materiales) que se compra o se usa pero no se ofrece al cliente.',
-  home: 'Marcado: aparece en la home de compradores (/home) con foto, render, vídeo y precio, y el comprador puede pedir visita, oferta o comprarlo. Solo es posible si también «Se vende».',
+  home: 'Marcado: aparece en la home de compradores (/productos) con foto, render, vídeo y precio, y el comprador puede pedir visita, oferta o comprarlo. Solo es posible si también «Se vende».',
   bom: 'Déjala vacía para un producto sencillo: al venderlo se pide el equipo completo a ON LEVEL con precio a confirmar. Si la rellenas, cada línea es lo que hay que comprar para instalarlo (equipo de ON LEVEL, albañil, pintor, montaje…) con su proveedor y coste: al aceptar una venta se crea un pedido de compra por proveedor y el margen se calcula solo.',
   zona: 'dónde se instala: interior, exterior o zona de servicio',
 };
@@ -1071,7 +1071,7 @@ function vAyudaBase() {
    <dt>Precio de tarifa y descuento</dt><dd>El precio va a la tarifa «${CFG.tarifa}». El descuento se aplica en las ofertas y en la home. Los costes de compra van a la tarifa «${CFG.tarifaCostes}».</dd>
    <dt>Foto, render y vídeo</dt><dd>Los ve el comprador en la home y salen en la ficha del producto.</dd></dl></section>
   <section><h2>2. Perfiles</h2><dl>
-   <dt>Comprador</dt><dd>Usuario web con el perfil «Comprador TV». Entra por <b>${location.origin}/home</b> y solo ve los productos publicados y sus propias solicitudes. Desde la home puede <b>pedir visita</b>, <b>pedir oferta</b> o <b>comprar</b>. No ve costes, clientes ni ofertas de otros.</dd>
+   <dt>Comprador</dt><dd>Usuario web con el perfil «Comprador TV». Entra por <b>${location.origin}/productos</b> y solo ve los productos publicados y sus propias solicitudes. Desde la home puede <b>pedir visita</b>, <b>pedir oferta</b> o <b>comprar</b>. No ve costes, clientes ni ofertas de otros.</dd>
    <dt>Empleado</dt><dd>Usuario de sistema de ERPNext. Entra por <b>${location.origin}/operativa</b> y lo ve todo: Panel, Home, Catálogo, Solicitudes, Leads, Ofertas, Gantt, Entregas y Montaje.</dd>
    <dt>Dar de alta un comprador</dt><dd>Solicitudes → «Invitar comprador». Recibe un email para elegir su contraseña; si no llega, se la pone un administrador en ERPNext → Usuarios.</dd></dl></section>
   <section><h2>3. De la venta a la compra</h2><dl>
@@ -3168,7 +3168,7 @@ function vComprobaciones() {
 // ---------------------------------------------------------------- VERSIONES
 async function paginasApp() {
   const ps = await lista('Web Page', ['name', 'route'], [], 'creation asc', 2000);
-  const out = []; for (const x of ps) { if (!(['tv', 'home', 'operativa', 'productos'].includes(x.route) || x.route.startsWith('firma/') || x.route.startsWith('parte/'))) continue; const d = await leer('Web Page', x.name); if (/tv\.js|\/files\/tv-v/.test(d.javascript || '')) out.push({ name: x.name, route: x.route, js: d.javascript }); }
+  const out = []; for (const x of ps) { if (!(['tv', 'operativa', 'productos'].includes(x.route) || x.route.startsWith('firma/') || x.route.startsWith('parte/'))) continue; const d = await leer('Web Page', x.name); if (/tv\.js|\/files\/tv-v/.test(d.javascript || '')) out.push({ name: x.name, route: x.route, js: d.javascript }); }
   return out;
 }
 async function cargarVersiones() {
@@ -5184,7 +5184,7 @@ function vHome() {
   const ordenF = f => { const i = CFG.familiasProducto.indexOf(f); return i < 0 ? 99 : i; };
   const fams = [...new Set(hs.map(h => h.familia))].sort((a, b) => ordenF(a) - ordenF(b));
   const mias = USUARIO.empleado ? [] : D.solicitudes;
-  return `${USUARIO.empleado ? `<div class="aviso">Vista previa de la home de compradores: <b>${location.origin}/home</b>. Solo muestra los productos marcados «Mostrar en la home» en el Catálogo (${hs.length}). Los compradores no ven nada más.</div>` : ''}
+  return `${USUARIO.empleado ? `<div class="aviso">Vista previa de la home de compradores: <b>${location.origin}/productos</b>. Solo muestra los productos marcados «Mostrar en la home» en el Catálogo (${hs.length}). Los compradores no ven nada más.</div>` : ''}
   <section class="hero"><h1>Ascensores, plataformas y salvaescaleras</h1><p class="lead">Elige un producto y pide una visita técnica, una oferta a medida o cómpralo directamente, sin registrarte. Instalación en Barcelona y el Vallès.</p>
    <div class="bar"><button class="pri grande" data-act="llamada">📞 Te llamamos</button><span class="lead" style="margin:0">Déjanos tu teléfono y te asesoramos sin compromiso, o llama gratis al <a href="tel:+34900182838"><b>900 18 28 38</b></a>. Fabricación propia, garantía y financiación hasta 5 años.</span></div></section>
   ${fams.map(f => `<h2>${esc(f)}</h2><div class="grid">${hs.filter(h => h.familia === f).map(h => `<article class="card" data-hprod="${esc(h.name)}" tabindex="0" role="button" aria-label="Ver ${esc(h.item_name)}">
@@ -5308,7 +5308,7 @@ async function solVisita(name) {
 }
 function formInvitar() {
   abrirCajon('Invitar comprador', `
-   <p class="lead" style="margin:0">Crea un usuario con perfil <b>Comprador TV</b>: solo verá la home (${location.origin}/home) y sus propias solicitudes. Recibirá un email para elegir su contraseña.</p>
+   <p class="lead" style="margin:0">Crea un usuario con perfil <b>Comprador TV</b>: solo verá la home (${location.origin}/productos) y sus propias solicitudes. Recibirá un email para elegir su contraseña.</p>
    <div class="dos"><label>Nombre<input name="first_name" required></label><label>Apellidos<input name="last_name"></label></div>
    <label>Email<input name="email" type="email" required></label>`,
   `<button type="button" data-cerrar>Cancelar</button><button class="pri" type="submit">Crear e invitar</button>`,
