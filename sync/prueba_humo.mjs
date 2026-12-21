@@ -44,12 +44,22 @@ for (const [n, canal] of ['pruebas', 'produccion', 'pruebas', 'produccion', 'pru
   ok(ancho <= 392, `móvil: sin desplazamiento lateral (${ancho}px)`);
   await ctx.close();
 }
-// Las direcciones antiguas siguen funcionando: /tv lleva a /operativa (con canal y ancla) y /home a /productos.
-for (const [vieja, nueva] of RENOMBRADA ? [['/tv?canal=produccion#montajes', '/operativa'], ['/home', '/productos']] : []) {
+// La dirección antigua /tv sigue llevando a /operativa (con canal y ancla).
+for (const [vieja, nueva] of RENOMBRADA ? [['/tv?canal=produccion#montajes', '/operativa']] : []) {
   const ctx = await navegador.newContext(), p = await ctx.newPage();
   await p.goto(BASE + vieja, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForTimeout(1500);
   const u = new URL(p.url());
   ok(u.pathname === nueva && (!vieja.includes('canal') || u.search.includes('canal=produccion')), `${vieja} redirige a ${nueva} (${u.pathname}${u.search}${u.hash})`);
+  await ctx.close();
+}
+// Páginas web públicas (/home y pruebas): cargan sin errores, con su formulario de contacto conectado al ERP.
+for (const ruta of ['/home', '/home-prueba1', '/home-prueba-mejorada2', '/home-pruebas-conversion']) {
+  const ctx = await navegador.newContext(), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto(BASE + ruta, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(2500);
+  const u = new URL(p.url()), info = await p.evaluate(() => ({ t: document.title, f: document.querySelectorAll('form[data-tv-form]').length, env: typeof window.tvEnviar }));
+  ok(u.pathname === ruta && info.f > 0 && info.env === 'function', `${ruta}: «${info.t}», ${info.f} formulario(s) al ERP`);
+  if (ruta !== '/home') ok(!errs.length, `${ruta}: sin errores de JavaScript${errs.length ? ' (' + errs[0] + ')' : ''}`);
   await ctx.close();
 }
 await navegador.close();
