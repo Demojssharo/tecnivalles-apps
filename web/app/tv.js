@@ -51,6 +51,8 @@ let toastT;
 function toast(t, err) { let e = $('#tv-toast'); if (!e) { e = document.createElement('div'); e.id = 'tv-toast'; $('#tv').append(e); } e.textContent = t; e.className = err ? 'err show' : 'show'; clearTimeout(toastT); toastT = setTimeout(() => e.className = '', err ? 6000 : 2600); }
 
 // ---------------------------------------------------------------- API de ERPNext (misma sesión)
+// Remitente de los emails que salen de la app: el del ERP (autorizado a enviar) mientras no haya cuenta de la empresa.
+const remitente = () => (D.ajustes && D.ajustes.email_remitente) || `TECNI-VALLÈS <notifications@${location.hostname}>`;
 function csrf() { return (window.frappe && frappe.csrf_token && frappe.csrf_token !== 'None') ? frappe.csrf_token : ''; }
 function errorTexto(j, t) {
   try { if (j && j._server_messages) return JSON.parse(j._server_messages).map(m => { try { return JSON.parse(m).message; } catch { return m; } }).join(' ').replace(/<[^>]+>/g, ''); } catch {}
@@ -1670,7 +1672,7 @@ async function guardarPlantillas(reset) {
 }
 async function enviarPruebaMsg(k) {
   const a = document.querySelector(`[data-msgasunto="${k}"]`)?.value, b = document.querySelector(`[data-msgcuerpo="${k}"]`)?.value;
-  await call('frappe.core.doctype.communication.email.make', { recipients: USUARIO.id, subject: '[PRUEBA] ' + rellenar(a, EJEMPLO_MSG), content: rellenar(b, EJEMPLO_MSG).split('\n\n').map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join(''), send_email: 1 });
+  await call('frappe.core.doctype.communication.email.make', { sender: remitente(), recipients: USUARIO.id, subject: '[PRUEBA] ' + rellenar(a, EJEMPLO_MSG), content: rellenar(b, EJEMPLO_MSG).split('\n\n').map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join(''), send_email: 1 });
   toast(`Enviado a ${USUARIO.id} con datos de ejemplo`);
 }
 // ---------------------------------------------------------------- FASE 4: REPARACIONES Y MANTENIMIENTO, COMPRAS SIN OBRA Y STOCK
@@ -1765,7 +1767,7 @@ async function formTicket(name) {
     } else {
       const cambios = { ticket_type: d.ticket_type, priority: d.priority, status: d.status };
       if ((d.respuesta || '').trim()) {
-        await call('frappe.core.doctype.communication.email.make', { doctype: 'HD Ticket', name: t.name, subject: `Re: ${t.subject} [#${t.name}]`, content: `<p>${esc(d.respuesta.trim()).replace(/\n/g, '<br>')}</p>`, recipients: t.raised_by, send_email: 1, communication_medium: 'Email', sent_or_received: 'Sent' });
+        await call('frappe.core.doctype.communication.email.make', { sender: remitente(), doctype: 'HD Ticket', name: t.name, subject: `Re: ${t.subject} [#${t.name}]`, content: `<p>${esc(d.respuesta.trim()).replace(/\n/g, '<br>')}</p>`, recipients: t.raised_by, send_email: 1, communication_medium: 'Email', sent_or_received: 'Sent' });
         if (cambios.status === 'Open') cambios.status = 'Replied';
       }
       if ((d.nota || '').trim()) await crear({ doctype: 'HD Ticket Comment', reference_ticket: t.name, commented_by: USUARIO.id, content: `<p>${esc(d.nota.trim()).replace(/\n/g, '<br>')}</p>` });
@@ -3096,7 +3098,7 @@ function htmlCuadre(c) { return `<p>${c.r.every(x => x.ok) ? 'Todo cuadra.' : `<
 async function enviarCuadre(c) {
   const aj = await leer('TV Ajustes', 'TV Ajustes').catch(() => ({})), para = [aj.email_direccion].filter(Boolean);
   if (!para.length) throw new Error('Falta el email de dirección en Ajustes');
-  await call('frappe.core.doctype.communication.email.make', { recipients: para.join(', '), subject: `TECNI-VALLÈS · Cuadre semanal: ${c.r.every(x => x.ok) ? 'todo cuadra' : c.r.filter(x => !x.ok).length + ' descuadre(s)'}`, content: htmlCuadre(c), send_email: 1, doctype: 'TV Ajustes', name: 'TV Ajustes' });
+  await call('frappe.core.doctype.communication.email.make', { sender: remitente(), recipients: para.join(', '), subject: `TECNI-VALLÈS · Cuadre semanal: ${c.r.every(x => x.ok) ? 'todo cuadra' : c.r.filter(x => !x.ok).length + ' descuadre(s)'}`, content: htmlCuadre(c), send_email: 1, doctype: 'TV Ajustes', name: 'TV Ajustes' });
   await call('frappe.client.set_value', { doctype: 'TV Ajustes', name: 'TV Ajustes', fieldname: 'ultimo_cuadre', value: `${hoy} ${new Date().toTimeString().slice(0, 8)}` });
   return para;
 }

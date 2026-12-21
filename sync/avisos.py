@@ -20,6 +20,7 @@ Variables: ERPNEXT_URL, ERPNEXT_API_KEY, ERPNEXT_API_SECRET. Opcional: FORZAR_HO
 import json
 import os
 import sys
+from urllib.parse import urlparse
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -131,6 +132,9 @@ def main():
     dir_email = aj.get("email_direccion")
     desde = cfg.get("desde") or hoy.isoformat()
     log = []
+    # Remitente: el del ERP (notifications@<servidor>), que sí está autorizado a enviar. Con «tu» Gmail como remitente,
+    # Gmail lo trata como suplantación y no llega. Cuando haya cuenta de correo de la empresa, se pone en TV Ajustes.email_remitente.
+    remitente = aj.get("email_remitente") or f"TECNI-VALLÈS <notifications@{urlparse(URL).hostname}>"
 
     def enviar(clave, para, asunto, cuerpo, ref=None, adjunto=None, cliente=True):
         # Los de prueba se apuntan aparte: al pasar a envío real, la app pone «desde» = hoy y solo salen los nuevos.
@@ -150,7 +154,7 @@ def main():
         redirigido = prueba and not es_alias(para) and para != dir_email
         if redirigido:
             para, asunto = dir_email, f"[PRUEBA · para {real}] {asunto}"
-        datos = {"recipients": para, "subject": asunto, "content": html(cuerpo), "send_email": 1, "communication_medium": "Email"}
+        datos = {"recipients": para, "subject": asunto, "content": html(cuerpo), "send_email": 1, "communication_medium": "Email", "sender": remitente}
         if ref:
             datos.update({"doctype": ref[0], "name": ref[1]})
         if adjunto:
