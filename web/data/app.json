@@ -3,7 +3,7 @@
  "fuentes": {
   "erpnext": {
    "url": "https://demo-onlevel.z.frappe.cloud",
-   "actualizado": "2026-12-04T16:32:37.590Z",
+   "actualizado": "2026-12-21T20:11:41.634674+00:00",
    "empresa": "TECNI-VALLÈS SL"
   },
   "catalogo": "erpnext"
@@ -34,17 +34,336 @@
     "id": "fam-ser",
     "nombre": "Mantenimiento y servicios",
     "descripcion": "Contratos de mantenimiento, reparaciones e inspecciones."
+   },
+   {
+    "id": "Ascensores domésticos",
+    "nombre": "Ascensores domésticos",
+    "descripcion": ""
+   },
+   {
+    "id": "Elevadores verticales",
+    "nombre": "Elevadores verticales",
+    "descripcion": ""
+   },
+   {
+    "id": "Sillas salvaescaleras",
+    "nombre": "Sillas salvaescaleras",
+    "descripcion": ""
+   },
+   {
+    "id": "Plataformas salvaescaleras",
+    "nombre": "Plataformas salvaescaleras",
+    "descripcion": ""
+   },
+   {
+    "id": "Opciones y acabados",
+    "nombre": "Opciones y acabados",
+    "descripcion": ""
    }
   ],
   "productos": [
+   {
+    "id": "C25-I",
+    "familia": "Ascensores domésticos",
+    "nombre": "Ascensor unifamiliar C25-I · Inox",
+    "descripcion": "Ascensor doméstico TV-300/301 con cabina C25 en símil inox o inox 304. Hasta 5 personas (250-385 kg), recorrido 15 m, 6 paradas, 0,15 m/s, foso 200 mm.",
+    "zona": "Interior",
+    "precio": 21500.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/06/C25-I.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "C25-I",
+    "origen": "erpnext"
+   },
+   {
+    "id": "C25-S",
+    "familia": "Ascensores domésticos",
+    "nombre": "Ascensor unifamiliar C25-S · Skinplate",
+    "descripcion": "Ascensor doméstico TV-300/301 con cabina C25 en acabado Skinplate. Hasta 5 personas (250-385 kg), recorrido 15 m, 6 paradas, 0,15 m/s, foso 200 mm, hueco desde 850×850 mm. Instalación sin soldadura.",
+    "zona": "Interior",
+    "precio": 18900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/06/C25-S.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "C25-S",
+    "origen": "erpnext"
+   },
+   {
+    "id": "C50-M",
+    "familia": "Ascensores domésticos",
+    "nombre": "Ascensor unifamiliar C50-M · Melamina",
+    "descripcion": "Ascensor doméstico TV-300/301 con cabina C50 en melamina (maderas y colores). Hasta 5 personas, recorrido 15 m, 6 paradas, cabina hasta 1100×1400 mm.",
+    "zona": "Interior",
+    "precio": 24500.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/06/C50-M.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "C50-M",
+    "origen": "erpnext"
+   },
+   {
+    "id": "C50-P",
+    "familia": "Ascensores domésticos",
+    "nombre": "Ascensor unifamiliar C50-P · Panorámico",
+    "descripcion": "Ascensor doméstico TV-300/301 con cabina C50 panorámica acristalada. Hasta 5 personas, recorrido 15 m, 6 paradas, 0,15 m/s.",
+    "zona": "Interior",
+    "precio": 29800.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/06/C50-P.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "C50-P",
+    "origen": "erpnext"
+   },
+   {
+    "id": "GAMA-P",
+    "familia": "Elevadores verticales",
+    "nombre": "Elevador residencial Gama P",
+    "descripcion": "Elevador autónomo sin foso ni anclaje a pared, cabina panorámica con LED. 255 kg (300 kg opcional), recorrido hasta 4,2 m, tres tamaños (1 o 2 personas, silla de ruedas). Se instala en menos de 2 días.",
+    "zona": "Interior",
+    "precio": 26500.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/Gama-P.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "GAMA-P",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PC-360",
+    "familia": "Plataformas salvaescaleras",
+    "nombre": "Plataforma salvaescaleras curva PC-360",
+    "descripcion": "Plataforma plegable para tramos rectos, con cambio de pendiente y curvos. 225 kg (300 kg opcional), 0-47°, ancho mínimo de escalera 970 mm. Certificada TÜV EN 81-40.",
+    "zona": "Interior y exterior",
+    "precio": 17900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PC-360.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PC-360",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PR-260",
+    "familia": "Plataformas salvaescaleras",
+    "nombre": "Plataforma salvaescaleras recta PR-260",
+    "descripcion": "Plataforma para silla de ruedas en escalera recta. 225-300 kg, inclinación 15-45°, 0,1 m/s, plataforma de 600×700 a 900×1250 mm, 230 V con batería. EN 81-40.",
+    "zona": "Interior y exterior",
+    "precio": 11500.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PR-260.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PR-260",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PRH-1",
+    "familia": "fam-mon",
+    "nombre": "Montacargas de mercancías PRH-1",
+    "descripcion": "Montacargas hidráulico de una columna con trampilla cubre-hueco. 150 a 3.000 kg, recorrido hasta 12 m, 0,10 o 0,20 m/s. A medida. No apto para personas.",
+    "zona": "Interior",
+    "precio": 9800.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PRH1.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PRH-1",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PRH-1-I",
+    "familia": "fam-mon",
+    "nombre": "Montacargas de mercancías PRH-1-I · chasis invertido",
+    "descripcion": "Versión del PRH-1 con chasis invertido: plataforma y guías enrasadas con la última planta. 150 a 3.000 kg, recorrido hasta 12 m. No apto para personas.",
+    "zona": "Interior",
+    "precio": 11200.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PRH1.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PRH-1-I",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PRH-2",
+    "familia": "fam-mon",
+    "nombre": "Montacoches PRH-2",
+    "descripcion": "Montacargas hidráulico de dos columnas para vehículos y grandes volúmenes. 1.500 a 5.000 kg, recorrido hasta 12 m, hasta tres embarques por nivel. No apto para personas.",
+    "zona": "Interior",
+    "precio": 18500.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PRH2.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PRH-2",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PRH-2-I",
+    "familia": "fam-mon",
+    "nombre": "Montacoches PRH-2-I",
+    "descripcion": "Variante del montacoches PRH-2 de dos columnas. 1.500 a 5.000 kg, recorrido hasta 12 m. No apto para personas.",
+    "zona": "Interior",
+    "precio": 19900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PRH2.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PRH-2-I",
+    "origen": "erpnext"
+   },
+   {
+    "id": "prue dic 2026",
+    "familia": "fam-asc",
+    "nombre": "pr",
+    "descripcion": "pr",
+    "zona": "Interior",
+    "precio": 0.17,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "prue dic 2026",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PV-30",
+    "familia": "Elevadores verticales",
+    "nombre": "Elevador vertical PV-30",
+    "descripcion": "Elevador para silla de ruedas o de pie en portales, viviendas y comercios. 300 kg, recorrido hasta 3 m, foso 150 mm, 0,10 m/s, plataforma 950×1250 mm, 230 V. EN 81-41.",
+    "zona": "Interior y exterior",
+    "precio": 11900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/PV30.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PV-30",
+    "origen": "erpnext"
+   },
+   {
+    "id": "PV-80",
+    "familia": "Elevadores verticales",
+    "nombre": "Plataforma elevadora PV-80",
+    "descripcion": "Plataforma ligera y móvil para desniveles de hasta 0,8 m donde una rampa sería demasiado larga o empinada. Interior y exterior.",
+    "zona": "Interior y exterior",
+    "precio": 6400.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/pv-80.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "PV-80",
+    "origen": "erpnext"
+   },
+   {
+    "id": "SC-181",
+    "familia": "Sillas salvaescaleras",
+    "nombre": "Silla salvaescaleras curva SC-181",
+    "descripcion": "Silla para escaleras curvas y estrechas con raíl único de 6 cm, giro de asiento y plegado automáticos y radio mínimo desde pared de 660 mm.",
+    "zona": "Interior",
+    "precio": 8900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/SC-181.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "SC-181",
+    "origen": "erpnext"
+   },
+   {
+    "id": "SMH-1",
+    "familia": "fam-mon",
+    "nombre": "Montaplatos SMH-1",
+    "descripcion": "Montaplatos hidráulico con cabina de acero inoxidable para cocinas, comercios y viviendas. Cabinas de 500×500×800 a 700×700×800 mm, recorrido hasta 12 m.",
+    "zona": "Interior",
+    "precio": 7900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/MH1.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "SMH-1",
+    "origen": "erpnext"
+   },
+   {
+    "id": "SR-80",
+    "familia": "Sillas salvaescaleras",
+    "nombre": "Silla salvaescaleras recta SR-80",
+    "descripcion": "Silla para escalera recta de interior sobre raíl de aluminio, con cinturón y giro manual. Opciones: joystick, dos mandos a distancia, raíl abatible automático y bordes sensibles.",
+    "zona": "Interior",
+    "precio": 3900.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/SR-80-1.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "SR-80",
+    "origen": "erpnext"
+   },
+   {
+    "id": "SR-80EXT",
+    "familia": "Sillas salvaescaleras",
+    "nombre": "Silla salvaescaleras recta exterior SR-80EXT",
+    "descripcion": "Versión de la SR-80 para escaleras rectas de exterior, con acabados preparados para la intemperie.",
+    "zona": "Exterior",
+    "precio": 5200.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/SR-80-1.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "SR-80EXT",
+    "origen": "erpnext"
+   },
+   {
+    "id": "SV-180R",
+    "familia": "Elevadores verticales",
+    "nombre": "Elevador plegable SV-180R",
+    "descripcion": "Plataforma plegable para portales, recepciones y comercios con escalera ancha. Salva hasta 1,8 m sin obras ni cambios estructurales y ocupa un espacio mínimo.",
+    "zona": "Interior",
+    "precio": 9800.0,
+    "descuento_pct": 0,
+    "imagen": "https://tecnivalles.com/wp-content/uploads/2023/07/sv-180r.jpg",
+    "render": null,
+    "video": null,
+    "erpnext_item": "SV-180R",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-ADIC-FAB",
+    "familia": "Opciones y acabados",
+    "nombre": "Adicional facturado por fábrica",
+    "descripcion": "Horas o trabajos de fábrica por encima del pedido",
+    "zona": "—",
+    "precio": 0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-ADIC-FAB",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-ASC-04",
+    "familia": "fam-asc",
+    "nombre": "Ascensor neumatico",
+    "descripcion": "ascensore necumatico",
+    "zona": "Interior",
+    "precio": 34000.0,
+    "descuento_pct": 5.0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-ASC-04",
+    "origen": "erpnext"
+   },
    {
     "id": "TV-ASC-2P",
     "familia": "fam-asc",
     "nombre": "Ascensor unifamiliar 2 paradas",
     "descripcion": "Cabina 900×1200, 2 paradas, sin foso.",
     "zona": "Interior",
-    "precio": 22900,
-    "descuento_pct": 5,
+    "precio": 22900.0,
+    "descuento_pct": 5.0,
     "imagen": null,
     "render": null,
     "video": null,
@@ -57,8 +376,8 @@
     "nombre": "Ascensor unifamiliar 3 paradas",
     "descripcion": "Cabina 1000×1250, 3 paradas, puertas automáticas.",
     "zona": "Interior",
-    "precio": 27400,
-    "descuento_pct": 5,
+    "precio": 27400.0,
+    "descuento_pct": 5.0,
     "imagen": null,
     "render": null,
     "video": null,
@@ -71,7 +390,7 @@
     "nombre": "Ascensor panorámico exterior",
     "descripcion": "Estructura autoportante acristalada para fachada.",
     "zona": "Exterior",
-    "precio": 34800,
+    "precio": 34800.0,
     "descuento_pct": 0,
     "imagen": null,
     "render": null,
@@ -85,7 +404,7 @@
     "nombre": "Contrato de mantenimiento anual",
     "descripcion": "Visitas preventivas y asistencia prioritaria.",
     "zona": "Barcelona y Vallès",
-    "precio": 1200,
+    "precio": 1200.0,
     "descuento_pct": 0,
     "imagen": null,
     "render": null,
@@ -99,7 +418,7 @@
     "nombre": "Montacargas 300 kg",
     "descripcion": "Carga 300 kg, 2 paradas, comercio.",
     "zona": "Interior",
-    "precio": 16500,
+    "precio": 16500.0,
     "descuento_pct": 0,
     "imagen": null,
     "render": null,
@@ -108,13 +427,41 @@
     "origen": "erpnext"
    },
    {
+    "id": "TV-OPC",
+    "familia": "Opciones y acabados",
+    "nombre": "Opciones y acabados del equipo",
+    "descripcion": "Opciones y acabados del equipo",
+    "zona": "—",
+    "precio": 2400.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-OPC",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-PLA-03",
+    "familia": "fam-pla",
+    "nombre": "Plataforma vertical 2 m (Demo)",
+    "descripcion": "Recorrido hasta 2 m, interior, accesible.",
+    "zona": "Interior",
+    "precio": 11900.0,
+    "descuento_pct": 5.0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-PLA-03",
+    "origen": "erpnext"
+   },
+   {
     "id": "TV-PLA-15",
     "familia": "fam-pla",
     "nombre": "Plataforma vertical 1,5 m",
     "descripcion": "Recorrido hasta 1,5 m, silla de ruedas.",
     "zona": "Interior",
-    "precio": 9800,
-    "descuento_pct": 8,
+    "precio": 9800.0,
+    "descuento_pct": 8.0,
     "imagen": null,
     "render": null,
     "video": null,
@@ -127,7 +474,7 @@
     "nombre": "Plataforma vertical exterior 3 m",
     "descripcion": "Tratamiento anticorrosión y cerramiento.",
     "zona": "Exterior",
-    "precio": 14200,
+    "precio": 14200.0,
     "descuento_pct": 0,
     "imagen": null,
     "render": null,
@@ -141,7 +488,7 @@
     "nombre": "Reparación y asistencia técnica (hora)",
     "descripcion": "Hora de técnico; desplazamiento aparte.",
     "zona": "Barcelona y Vallès",
-    "precio": 65,
+    "precio": 65.0,
     "descuento_pct": 0,
     "imagen": null,
     "render": null,
@@ -155,8 +502,8 @@
     "nombre": "Silla salvaescaleras curva",
     "descripcion": "Guía a medida para escalera curva.",
     "zona": "Interior",
-    "precio": 8900,
-    "descuento_pct": 5,
+    "precio": 8900.0,
+    "descuento_pct": 5.0,
     "imagen": null,
     "render": null,
     "video": null,
@@ -169,42 +516,143 @@
     "nombre": "Silla salvaescaleras recta",
     "descripcion": "Tramo recto hasta 6 m, plegable.",
     "zona": "Interior",
-    "precio": 3950,
-    "descuento_pct": 10,
+    "precio": 3950.0,
+    "descuento_pct": 10.0,
     "imagen": null,
     "render": null,
     "video": null,
     "erpnext_item": "TV-SAL-REC",
     "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-ALB",
+    "familia": "fam-ser",
+    "nombre": "Albañilería: obra civil del hueco y foso",
+    "descripcion": "Albañilería: obra civil del hueco y foso",
+    "zona": "—",
+    "precio": 2400.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-ALB",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-DESM",
+    "familia": "fam-ser",
+    "nombre": "Desmontaje y retirada del equipo existente",
+    "descripcion": "Desmontaje y retirada del equipo existente",
+    "zona": "—",
+    "precio": 600.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-DESM",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-ELEC",
+    "familia": "fam-ser",
+    "nombre": "Instalación eléctrica (línea dedicada)",
+    "descripcion": "Instalación eléctrica (línea dedicada)",
+    "zona": "—",
+    "precio": 480.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-ELEC",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-LIC",
+    "familia": "fam-ser",
+    "nombre": "Licencia de obras y legalización",
+    "descripcion": "Licencia de obras y legalización",
+    "zona": "—",
+    "precio": 650.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-LIC",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-MONT-A",
+    "familia": "fam-ser",
+    "nombre": "Montaje e instalación del ascensor",
+    "descripcion": "Montaje mecánico y eléctrico, puesta en marcha",
+    "zona": "—",
+    "precio": 2900.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-MONT-A",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-MONT-P",
+    "familia": "fam-ser",
+    "nombre": "Montaje de plataforma elevadora",
+    "descripcion": "",
+    "zona": "—",
+    "precio": 0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-MONT-P",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-MONT-S",
+    "familia": "fam-ser",
+    "nombre": "Montaje de silla salvaescaleras",
+    "descripcion": "",
+    "zona": "—",
+    "precio": 0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-MONT-S",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-PINT",
+    "familia": "fam-ser",
+    "nombre": "Pintura y acabados en obra",
+    "descripcion": "",
+    "zona": "—",
+    "precio": 450.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-PINT",
+    "origen": "erpnext"
+   },
+   {
+    "id": "TV-SRV-PROY",
+    "familia": "fam-ser",
+    "nombre": "Proyecto arquitectónico y dirección de obra",
+    "descripcion": "Proyecto arquitectónico y dirección de obra",
+    "zona": "—",
+    "precio": 1800.0,
+    "descuento_pct": 0,
+    "imagen": null,
+    "render": null,
+    "video": null,
+    "erpnext_item": "TV-SRV-PROY",
+    "origen": "erpnext"
    }
   ]
  },
  "clientes": [
-  {
-   "nombre": "Clínica Terrassa (Demo)",
-   "tipo": "Company",
-   "origen": "erpnext"
-  },
-  {
-   "nombre": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "tipo": "Company",
-   "origen": "erpnext"
-  },
-  {
-   "nombre": "Família Puig (Demo)",
-   "tipo": "Individual",
-   "origen": "erpnext"
-  },
-  {
-   "nombre": "Hotel Sant Cugat (Demo)",
-   "tipo": "Company",
-   "origen": "erpnext"
-  },
-  {
-   "nombre": "Residencia Can Trias (Demo)",
-   "tipo": "Company",
-   "origen": "erpnext"
-  },
   {
    "nombre": "Hotel Sant Cugat (Ejemplo)",
    "tipo": "—",
@@ -399,155 +847,9 @@
     "2026-12-16"
    ],
    "origen": "ejemplo"
-  },
-  {
-   "id": "SAL-QTN-2026-00004",
-   "cliente": "Clínica Terrassa (Demo)",
-   "version": 1,
-   "fecha": "2026-12-04",
-   "lineas": [
-    {
-     "producto": "Plataforma vertical 1,5 m",
-     "cantidad": 1,
-     "importe": 9016
-    }
-   ],
-   "base": 9016,
-   "total": 9016,
-   "estado": "Firmado · proforma enviada",
-   "canal": null,
-   "recordatorios": [],
-   "origen": "erpnext",
-   "flujo": {
-    "pedido": "SAL-ORD-2026-00006",
-    "total": 9016,
-    "plazos": [
-     {
-      "invoice_portion": 100,
-      "payment_amount": 9016,
-      "due_date": "2026-12-04"
-     }
-    ],
-    "cobrado": 0,
-    "cobro_pendiente": null,
-    "factura": null,
-    "paso": 3
-   }
-  },
-  {
-   "id": "SAL-QTN-2026-00002",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "version": 1,
-   "fecha": "2026-12-01",
-   "lineas": [
-    {
-     "producto": "Instalación de ascensor unifamiliar",
-     "cantidad": 1,
-     "importe": 24500
-    },
-    {
-     "producto": "Contrato de mantenimiento anual",
-     "cantidad": 1,
-     "importe": 1200
-    }
-   ],
-   "base": 25700,
-   "total": 31097,
-   "estado": "Firmado · proforma enviada",
-   "canal": null,
-   "recordatorios": [],
-   "origen": "erpnext",
-   "flujo": {
-    "pedido": "SAL-ORD-2026-00005",
-    "total": 31097,
-    "plazos": [
-     {
-      "payment_term": "Anticipo a la firma 50%",
-      "description": "Anticipo del 50% a la aceptación del presupuesto (Bizum o transferencia)",
-      "invoice_portion": 50,
-      "payment_amount": 15548.5,
-      "due_date": "2026-12-03"
-     },
-     {
-      "payment_term": "Entrega del material 40%",
-      "description": "40% a la entrega del material en obra",
-      "invoice_portion": 40,
-      "payment_amount": 12438.8,
-      "due_date": "2027-02-08"
-     },
-     {
-      "payment_term": "Revisión de la instalación 10%",
-      "description": "10% tras la revisión de la instalación",
-      "invoice_portion": 10,
-      "payment_amount": 3109.7,
-      "due_date": "2027-02-26"
-     }
-    ],
-    "cobrado": 0,
-    "cobro_pendiente": {
-     "id": "ACC-PAY-2026-00007",
-     "importe": 15548.5,
-     "justificante": false
-    },
-    "factura": null,
-    "paso": 3
-   }
   }
  ],
- "embudo": [
-  {
-   "id": "CRM-LEAD-2026-00005",
-   "tipo": "Lead",
-   "cliente": "Família Roca (Demo)",
-   "contacto": "Pere (Demo)",
-   "etapa": "Contactado",
-   "importe": 0,
-   "origen_lead": "WhatsApp",
-   "fecha": "2026-12-03",
-   "origen": "erpnext"
-  },
-  {
-   "id": "CRM-LEAD-2026-00004",
-   "tipo": "Lead",
-   "cliente": "Hotel Sant Cugat (Demo)",
-   "contacto": "Laura (Demo)",
-   "etapa": "Nuevo lead",
-   "importe": 0,
-   "origen_lead": "Web",
-   "fecha": "2026-12-03",
-   "origen": "erpnext"
-  },
-  {
-   "id": "CRM-OPP-2026-00003",
-   "tipo": "Oportunidad",
-   "cliente": "Clínica Sabadell (Demo)",
-   "etapa": "Visita técnica",
-   "importe": 27400,
-   "probabilidad": 60,
-   "cierre": "2027-01-15",
-   "origen_lead": "Distribuidor ON LEVEL",
-   "fecha": "2026-12-03",
-   "origen": "erpnext"
-  },
-  {
-   "id": "SAL-QTN-2026-00004",
-   "tipo": "Presupuesto",
-   "cliente": "Clínica Terrassa (Demo)",
-   "etapa": "Ganado",
-   "importe": 9016,
-   "fecha": "2026-12-04",
-   "origen": "erpnext"
-  },
-  {
-   "id": "SAL-QTN-2026-00002",
-   "tipo": "Presupuesto",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "etapa": "Ganado",
-   "importe": 25700,
-   "fecha": "2026-12-01",
-   "origen": "erpnext"
-  }
- ],
+ "embudo": [],
  "pedidos": [
   {
    "fecha": "2025-08-19",
@@ -1532,673 +1834,321 @@
  ],
  "produccion": [
   {
-   "id": "PROJ-0003",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "producto": "Instalación ascensor Rambla 12 (Demo)",
-   "pedido": "SAL-ORD-2026-00005",
-   "avance": 0,
-   "compra": null,
+   "id": "OF-300",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "producto": "Ascensor unifamiliar 2 paradas",
    "fases": [
     {
-     "fase": "Pedido a fábrica (ON LEVEL) y materiales",
-     "tipo": "Producción",
-     "inicio": "2026-12-07",
-     "fin": "2026-12-09",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "Ingeniería y planos",
-     "tipo": "Producción",
-     "inicio": "2026-12-09",
-     "fin": "2026-12-16",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
+     "fase": "Ingeniería",
+     "inicio": "2026-12-01",
+     "fin": "2026-12-06"
     },
     {
      "fase": "Fabricación",
-     "tipo": "Producción",
-     "inicio": "2026-12-16",
-     "fin": "2027-01-20",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "Visita técnica y replanteo",
-     "tipo": "Gestión",
-     "inicio": "2027-01-11",
-     "fin": "2027-01-15",
-     "estado": "Open",
-     "responsable": null
-    },
-    {
-     "fase": "Obra civil y preparación del hueco",
-     "tipo": "Montaje",
-     "inicio": "2027-01-18",
-     "fin": "2027-02-05",
-     "estado": "Open",
-     "responsable": "Marc"
-    },
-    {
-     "fase": "Control de calidad y expedición",
-     "tipo": "Producción",
-     "inicio": "2027-01-20",
-     "fin": "2027-01-25",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "Montaje del ascensor",
-     "tipo": "Montaje",
-     "inicio": "2027-02-08",
-     "fin": "2027-02-19",
-     "estado": "Open",
-     "responsable": "Marc"
-    },
-    {
-     "fase": "Entrega de material en obra · factura 40 %",
-     "tipo": "Entrega",
-     "inicio": "2027-02-08",
-     "fin": "2027-02-08",
-     "estado": "Open",
-     "responsable": "Transporte propio"
-    },
-    {
-     "fase": "Puesta en marcha e inspección",
-     "tipo": "Montaje",
-     "inicio": "2027-02-22",
-     "fin": "2027-02-26",
-     "estado": "Open",
-     "responsable": "Marc"
-    }
-   ],
-   "origen": "erpnext"
-  },
-  {
-   "id": "PROJ-0006",
-   "cliente": "Residencia Can Trias (Demo)",
-   "producto": "Plataforma vertical exterior 3 m",
-   "pedido": null,
-   "avance": 50,
-   "compra": null,
-   "fases": [
-    {
-     "fase": "01 · Firma del presupuesto y anticipo 50 %",
-     "tipo": "Gestión",
-     "inicio": "2026-11-09",
-     "fin": "2026-11-10",
-     "estado": "Completed",
-     "responsable": null
-    },
-    {
-     "fase": "02 · Pedido a fábrica (ON LEVEL) y materiales",
-     "tipo": "Producción",
-     "inicio": "2026-11-10",
-     "fin": "2026-11-12",
-     "estado": "Completed",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "03 · Ingeniería y planos",
-     "tipo": "Producción",
-     "inicio": "2026-11-12",
-     "fin": "2026-11-17",
-     "estado": "Completed",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "04 · Fabricación",
-     "tipo": "Producción",
-     "inicio": "2026-11-17",
-     "fin": "2026-12-02",
-     "estado": "Completed",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "06 · Obra civil y preparación del hueco",
-     "tipo": "Montaje",
-     "inicio": "2026-11-24",
-     "fin": "2026-11-29",
-     "estado": "Completed",
-     "responsable": "Laia"
-    },
-    {
-     "fase": "05 · Control de calidad y expedición",
-     "tipo": "Producción",
-     "inicio": "2026-12-02",
-     "fin": "2026-12-05",
-     "estado": "Working",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "07 · Entrega de material en obra · factura 40 %",
-     "tipo": "Entrega",
-     "inicio": "2026-12-05",
-     "fin": "2026-12-06",
-     "estado": "Open",
-     "responsable": "Transporte propio"
-    },
-    {
-     "fase": "08 · Montaje mecánico y eléctrico",
-     "tipo": "Montaje",
      "inicio": "2026-12-06",
-     "fin": "2026-12-10",
-     "estado": "Open",
-     "responsable": "Laia"
+     "fin": "2026-12-21"
     },
     {
-     "fase": "09 · Puesta en marcha y revisión de la instalación · factura 10 %",
-     "tipo": "Montaje",
-     "inicio": "2026-12-10",
-     "fin": "2026-12-11",
-     "estado": "Open",
-     "responsable": "Laia"
+     "fase": "Pintura y acabados",
+     "inicio": "2026-12-21",
+     "fin": "2026-12-26"
     },
     {
-     "fase": "10 · Legalización en Industria",
-     "tipo": "Gestión",
-     "inicio": "2026-12-11",
-     "fin": "2026-12-21",
-     "estado": "Open",
-     "responsable": null
+     "fase": "Control de calidad",
+     "inicio": "2026-12-26",
+     "fin": "2026-12-29"
+    },
+    {
+     "fase": "Expedición",
+     "inicio": "2026-12-29",
+     "fin": "2026-12-31"
     }
    ],
-   "origen": "erpnext"
+   "origen": "ejemplo"
   },
   {
-   "id": "PROJ-0007",
-   "cliente": "Família Puig (Demo)",
+   "id": "OF-301",
+   "cliente": "Clínica Terrassa (Ejemplo)",
    "producto": "Ascensor unifamiliar 3 paradas",
-   "pedido": null,
-   "avance": 30,
-   "compra": null,
    "fases": [
     {
-     "fase": "01 · Firma del presupuesto y anticipo 50 %",
-     "tipo": "Gestión",
-     "inicio": "2026-11-23",
-     "fin": "2026-11-24",
-     "estado": "Completed",
-     "responsable": null
-    },
-    {
-     "fase": "02 · Pedido a fábrica (ON LEVEL) y materiales",
-     "tipo": "Producción",
-     "inicio": "2026-11-24",
-     "fin": "2026-11-26",
-     "estado": "Completed",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "03 · Ingeniería y planos",
-     "tipo": "Producción",
-     "inicio": "2026-11-26",
-     "fin": "2026-12-01",
-     "estado": "Completed",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "04 · Fabricación",
-     "tipo": "Producción",
-     "inicio": "2026-12-01",
-     "fin": "2026-12-16",
-     "estado": "Working",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "06 · Obra civil y preparación del hueco",
-     "tipo": "Montaje",
-     "inicio": "2026-12-08",
-     "fin": "2026-12-13",
-     "estado": "Open",
-     "responsable": "Marc"
-    },
-    {
-     "fase": "05 · Control de calidad y expedición",
-     "tipo": "Producción",
-     "inicio": "2026-12-16",
-     "fin": "2026-12-19",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "07 · Entrega de material en obra · factura 40 %",
-     "tipo": "Entrega",
-     "inicio": "2026-12-19",
-     "fin": "2026-12-20",
-     "estado": "Open",
-     "responsable": "Transporte propio"
-    },
-    {
-     "fase": "08 · Montaje mecánico y eléctrico",
-     "tipo": "Montaje",
-     "inicio": "2026-12-20",
-     "fin": "2026-12-24",
-     "estado": "Open",
-     "responsable": "Marc"
-    },
-    {
-     "fase": "09 · Puesta en marcha y revisión de la instalación · factura 10 %",
-     "tipo": "Montaje",
-     "inicio": "2026-12-24",
-     "fin": "2026-12-25",
-     "estado": "Open",
-     "responsable": "Marc"
-    },
-    {
-     "fase": "10 · Legalización en Industria",
-     "tipo": "Gestión",
-     "inicio": "2026-12-25",
-     "fin": "2027-01-04",
-     "estado": "Open",
-     "responsable": null
-    }
-   ],
-   "origen": "erpnext"
-  },
-  {
-   "id": "PROJ-0008",
-   "cliente": "Hotel Sant Cugat (Demo)",
-   "producto": "Ascensor panorámico exterior",
-   "pedido": null,
-   "avance": 0,
-   "compra": {
-    "id": "PUR-ORD-2026-00012",
-    "proveedor": "On Level Quality SL",
-    "estado": "Borrador"
-   },
-   "fases": [
-    {
-     "fase": "01 · Firma del presupuesto y anticipo 50 %",
-     "tipo": "Gestión",
+     "fase": "Ingeniería",
      "inicio": "2026-12-10",
-     "fin": "2026-12-11",
-     "estado": "Open",
-     "responsable": null
+     "fin": "2026-12-15"
     },
     {
-     "fase": "02 · Pedido a fábrica (ON LEVEL) y materiales",
-     "tipo": "Producción",
-     "inicio": "2026-12-11",
-     "fin": "2026-12-13",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
+     "fase": "Fabricación",
+     "inicio": "2026-12-15",
+     "fin": "2026-12-30"
     },
     {
-     "fase": "03 · Ingeniería y planos",
-     "tipo": "Producción",
-     "inicio": "2026-12-13",
-     "fin": "2026-12-18",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
+     "fase": "Pintura y acabados",
+     "inicio": "2026-12-30",
+     "fin": "2027-01-04"
     },
     {
-     "fase": "04 · Fabricación",
-     "tipo": "Producción",
-     "inicio": "2026-12-18",
-     "fin": "2027-01-02",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
+     "fase": "Control de calidad",
+     "inicio": "2027-01-04",
+     "fin": "2027-01-07"
     },
     {
-     "fase": "06 · Obra civil y preparación del hueco",
-     "tipo": "Montaje",
-     "inicio": "2026-12-25",
-     "fin": "2026-12-30",
-     "estado": "Open",
-     "responsable": "Jordi"
-    },
-    {
-     "fase": "05 · Control de calidad y expedición",
-     "tipo": "Producción",
-     "inicio": "2027-01-02",
-     "fin": "2027-01-05",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "07 · Entrega de material en obra · factura 40 %",
-     "tipo": "Entrega",
-     "inicio": "2027-01-05",
-     "fin": "2027-01-06",
-     "estado": "Open",
-     "responsable": "Transporte propio"
-    },
-    {
-     "fase": "08 · Montaje mecánico y eléctrico",
-     "tipo": "Montaje",
-     "inicio": "2027-01-06",
-     "fin": "2027-01-10",
-     "estado": "Open",
-     "responsable": "Jordi"
-    },
-    {
-     "fase": "09 · Puesta en marcha y revisión de la instalación · factura 10 %",
-     "tipo": "Montaje",
-     "inicio": "2027-01-10",
-     "fin": "2027-01-11",
-     "estado": "Open",
-     "responsable": "Jordi"
-    },
-    {
-     "fase": "10 · Legalización en Industria",
-     "tipo": "Gestión",
-     "inicio": "2027-01-11",
-     "fin": "2027-01-21",
-     "estado": "Open",
-     "responsable": null
+     "fase": "Expedición",
+     "inicio": "2027-01-07",
+     "fin": "2027-01-09"
     }
    ],
-   "origen": "erpnext"
+   "origen": "ejemplo"
   },
   {
-   "id": "PROJ-0009",
-   "cliente": "Clínica Terrassa (Demo)",
-   "producto": "Plataforma vertical 1,5 m",
-   "pedido": "SAL-ORD-2026-00006",
-   "avance": 0,
-   "compra": {
-    "id": "PUR-ORD-2026-00013",
-    "proveedor": "On Level Quality SL",
-    "estado": "Borrador"
-   },
+   "id": "OF-302",
+   "cliente": "Família Soler (Ejemplo)",
+   "producto": "Ascensor panorámico exterior",
    "fases": [
     {
-     "fase": "01 · Firma del presupuesto y anticipo 50 %",
-     "tipo": "Gestión",
-     "inicio": "2026-12-04",
-     "fin": "2026-12-05",
-     "estado": "Open",
-     "responsable": null
-    },
-    {
-     "fase": "02 · Pedido a fábrica (ON LEVEL) y materiales",
-     "tipo": "Producción",
-     "inicio": "2026-12-05",
-     "fin": "2026-12-07",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "03 · Ingeniería y planos",
-     "tipo": "Producción",
-     "inicio": "2026-12-07",
-     "fin": "2026-12-12",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "04 · Fabricación",
-     "tipo": "Producción",
-     "inicio": "2026-12-12",
-     "fin": "2026-12-27",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
-    },
-    {
-     "fase": "06 · Obra civil y preparación del hueco",
-     "tipo": "Montaje",
+     "fase": "Ingeniería",
      "inicio": "2026-12-19",
-     "fin": "2026-12-24",
-     "estado": "Open",
-     "responsable": "Laia"
+     "fin": "2026-12-24"
     },
     {
-     "fase": "05 · Control de calidad y expedición",
-     "tipo": "Producción",
-     "inicio": "2026-12-27",
-     "fin": "2026-12-30",
-     "estado": "Open",
-     "responsable": "ON LEVEL · Viladecavalls"
+     "fase": "Fabricación",
+     "inicio": "2026-12-24",
+     "fin": "2027-01-08"
     },
     {
-     "fase": "07 · Entrega de material en obra · factura 40 %",
-     "tipo": "Entrega",
-     "inicio": "2026-12-30",
-     "fin": "2026-12-31",
-     "estado": "Open",
-     "responsable": "Transporte propio"
+     "fase": "Pintura y acabados",
+     "inicio": "2027-01-08",
+     "fin": "2027-01-13"
     },
     {
-     "fase": "08 · Montaje mecánico y eléctrico",
-     "tipo": "Montaje",
-     "inicio": "2026-12-31",
-     "fin": "2027-01-04",
-     "estado": "Open",
-     "responsable": "Laia"
+     "fase": "Control de calidad",
+     "inicio": "2027-01-13",
+     "fin": "2027-01-16"
     },
     {
-     "fase": "09 · Puesta en marcha y revisión de la instalación · factura 10 %",
-     "tipo": "Montaje",
-     "inicio": "2027-01-04",
-     "fin": "2027-01-05",
-     "estado": "Open",
-     "responsable": "Laia"
-    },
-    {
-     "fase": "10 · Legalización en Industria",
-     "tipo": "Gestión",
-     "inicio": "2027-01-05",
-     "fin": "2027-01-15",
-     "estado": "Open",
-     "responsable": null
+     "fase": "Expedición",
+     "inicio": "2027-01-16",
+     "fin": "2027-01-18"
     }
    ],
-   "origen": "erpnext"
+   "origen": "ejemplo"
+  },
+  {
+   "id": "OF-303",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
+   "producto": "Plataforma vertical 1,5 m",
+   "fases": [
+    {
+     "fase": "Ingeniería",
+     "inicio": "2026-12-28",
+     "fin": "2027-01-02"
+    },
+    {
+     "fase": "Fabricación",
+     "inicio": "2027-01-02",
+     "fin": "2027-01-17"
+    },
+    {
+     "fase": "Pintura y acabados",
+     "inicio": "2027-01-17",
+     "fin": "2027-01-22"
+    },
+    {
+     "fase": "Control de calidad",
+     "inicio": "2027-01-22",
+     "fin": "2027-01-25"
+    },
+    {
+     "fase": "Expedición",
+     "inicio": "2027-01-25",
+     "fin": "2027-01-27"
+    }
+   ],
+   "origen": "ejemplo"
   }
  ],
  "entregas": [
   {
-   "fecha": "2027-02-08",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "producto": "Instalación ascensor Rambla 12 (Demo)",
-   "orden": "PROJ-0003",
-   "tarea": "TASK-2026-00091",
-   "hito": "Entrega de material en obra",
-   "transportista": "Transporte propio",
-   "estado": "Open",
-   "origen": "erpnext"
+   "fecha": "2027-01-02",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "producto": "Ascensor unifamiliar 2 paradas",
+   "orden": "OF-300",
+   "transportista": "Propio",
+   "origen": "ejemplo"
   },
   {
-   "fecha": "2026-12-05",
-   "cliente": "Residencia Can Trias (Demo)",
-   "producto": "Plataforma vertical exterior 3 m",
-   "orden": "PROJ-0006",
-   "tarea": "TASK-2026-00066",
-   "hito": "07 · Entrega de material en obra",
-   "transportista": "Transporte propio",
-   "estado": "Open",
-   "origen": "erpnext"
-  },
-  {
-   "fecha": "2026-12-19",
-   "cliente": "Família Puig (Demo)",
+   "fecha": "2027-01-11",
+   "cliente": "Clínica Terrassa (Ejemplo)",
    "producto": "Ascensor unifamiliar 3 paradas",
-   "orden": "PROJ-0007",
-   "tarea": "TASK-2026-00076",
-   "hito": "07 · Entrega de material en obra",
-   "transportista": "Transporte propio",
-   "estado": "Open",
-   "origen": "erpnext"
+   "orden": "OF-301",
+   "transportista": "Transportes Vallès",
+   "origen": "ejemplo"
   },
   {
-   "fecha": "2027-01-05",
-   "cliente": "Hotel Sant Cugat (Demo)",
+   "fecha": "2027-01-20",
+   "cliente": "Família Soler (Ejemplo)",
    "producto": "Ascensor panorámico exterior",
-   "orden": "PROJ-0008",
-   "tarea": "TASK-2026-00086",
-   "hito": "07 · Entrega de material en obra",
-   "transportista": "Transporte propio",
-   "estado": "Open",
-   "origen": "erpnext"
+   "orden": "OF-302",
+   "transportista": "Transportes Vallès",
+   "origen": "ejemplo"
   },
   {
-   "fecha": "2026-12-30",
-   "cliente": "Clínica Terrassa (Demo)",
+   "fecha": "2027-01-29",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
    "producto": "Plataforma vertical 1,5 m",
-   "orden": "PROJ-0009",
-   "tarea": "TASK-2026-00101",
-   "hito": "07 · Entrega de material en obra",
-   "transportista": "Transporte propio",
-   "estado": "Open",
-   "origen": "erpnext"
+   "orden": "OF-303",
+   "transportista": "Propio",
+   "origen": "ejemplo"
   }
  ],
  "montajes": [
   {
-   "tarea": "Obra civil y preparación del hueco",
-   "id": "TASK-2026-00025",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
+   "tarea": "Replanteo y preparación",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
    "tecnico": "Marc",
-   "inicio": "2027-01-18",
-   "fin": "2027-02-05",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "Montaje del ascensor",
-   "id": "TASK-2026-00026",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "tecnico": "Marc",
-   "inicio": "2027-02-08",
-   "fin": "2027-02-19",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "Puesta en marcha e inspección",
-   "id": "TASK-2026-00027",
-   "cliente": "Comunidad de Propietarios Rambla 12 (Demo)",
-   "tecnico": "Marc",
-   "inicio": "2027-02-22",
-   "fin": "2027-02-26",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "06 · Obra civil y preparación del hueco",
-   "id": "TASK-2026-00065",
-   "cliente": "Residencia Can Trias (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2026-11-24",
-   "fin": "2026-11-29",
-   "estado": "Hecha",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "08 · Montaje mecánico y eléctrico",
-   "id": "TASK-2026-00067",
-   "cliente": "Residencia Can Trias (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2026-12-06",
-   "fin": "2026-12-10",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "09 · Puesta en marcha y revisión de la instalación",
-   "id": "TASK-2026-00068",
-   "cliente": "Residencia Can Trias (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2026-12-10",
-   "fin": "2026-12-11",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "06 · Obra civil y preparación del hueco",
-   "id": "TASK-2026-00075",
-   "cliente": "Família Puig (Demo)",
-   "tecnico": "Marc",
-   "inicio": "2026-12-08",
-   "fin": "2026-12-13",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "08 · Montaje mecánico y eléctrico",
-   "id": "TASK-2026-00077",
-   "cliente": "Família Puig (Demo)",
-   "tecnico": "Marc",
-   "inicio": "2026-12-20",
-   "fin": "2026-12-24",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "09 · Puesta en marcha y revisión de la instalación",
-   "id": "TASK-2026-00078",
-   "cliente": "Família Puig (Demo)",
-   "tecnico": "Marc",
-   "inicio": "2026-12-24",
-   "fin": "2026-12-25",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "06 · Obra civil y preparación del hueco",
-   "id": "TASK-2026-00085",
-   "cliente": "Hotel Sant Cugat (Demo)",
-   "tecnico": "Jordi",
-   "inicio": "2026-12-25",
-   "fin": "2026-12-30",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "08 · Montaje mecánico y eléctrico",
-   "id": "TASK-2026-00087",
-   "cliente": "Hotel Sant Cugat (Demo)",
-   "tecnico": "Jordi",
-   "inicio": "2027-01-06",
-   "fin": "2027-01-10",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "09 · Puesta en marcha y revisión de la instalación",
-   "id": "TASK-2026-00088",
-   "cliente": "Hotel Sant Cugat (Demo)",
-   "tecnico": "Jordi",
-   "inicio": "2027-01-10",
-   "fin": "2027-01-11",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "06 · Obra civil y preparación del hueco",
-   "id": "TASK-2026-00100",
-   "cliente": "Clínica Terrassa (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2026-12-19",
-   "fin": "2026-12-24",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "08 · Montaje mecánico y eléctrico",
-   "id": "TASK-2026-00102",
-   "cliente": "Clínica Terrassa (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2026-12-31",
-   "fin": "2027-01-04",
-   "estado": "Planificada",
-   "origen": "erpnext"
-  },
-  {
-   "tarea": "09 · Puesta en marcha y revisión de la instalación",
-   "id": "TASK-2026-00103",
-   "cliente": "Clínica Terrassa (Demo)",
-   "tecnico": "Laia",
-   "inicio": "2027-01-04",
+   "inicio": "2027-01-05",
    "fin": "2027-01-05",
    "estado": "Planificada",
-   "origen": "erpnext"
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Montaje mecánico",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-01-06",
+   "fin": "2027-01-08",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Conexión eléctrica",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-01-09",
+   "fin": "2027-01-09",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Hotel Sant Cugat (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-01-10",
+   "fin": "2027-01-10",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Replanteo y preparación",
+   "cliente": "Clínica Terrassa (Ejemplo)",
+   "tecnico": "Laia",
+   "inicio": "2027-01-14",
+   "fin": "2027-01-14",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Montaje mecánico",
+   "cliente": "Clínica Terrassa (Ejemplo)",
+   "tecnico": "Laia",
+   "inicio": "2027-01-15",
+   "fin": "2027-01-17",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Conexión eléctrica",
+   "cliente": "Clínica Terrassa (Ejemplo)",
+   "tecnico": "Laia",
+   "inicio": "2027-01-18",
+   "fin": "2027-01-18",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Clínica Terrassa (Ejemplo)",
+   "tecnico": "Laia",
+   "inicio": "2027-01-19",
+   "fin": "2027-01-19",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Replanteo y preparación",
+   "cliente": "Família Soler (Ejemplo)",
+   "tecnico": "Jordi",
+   "inicio": "2027-01-23",
+   "fin": "2027-01-23",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Montaje mecánico",
+   "cliente": "Família Soler (Ejemplo)",
+   "tecnico": "Jordi",
+   "inicio": "2027-01-24",
+   "fin": "2027-01-26",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Conexión eléctrica",
+   "cliente": "Família Soler (Ejemplo)",
+   "tecnico": "Jordi",
+   "inicio": "2027-01-27",
+   "fin": "2027-01-27",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Família Soler (Ejemplo)",
+   "tecnico": "Jordi",
+   "inicio": "2027-01-28",
+   "fin": "2027-01-28",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Replanteo y preparación",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-02-01",
+   "fin": "2027-02-01",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Montaje mecánico",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-02-02",
+   "fin": "2027-02-04",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Conexión eléctrica",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-02-05",
+   "fin": "2027-02-05",
+   "estado": "Planificada",
+   "origen": "ejemplo"
+  },
+  {
+   "tarea": "Puesta en marcha y pruebas",
+   "cliente": "Restaurant El Vallès (Ejemplo)",
+   "tecnico": "Marc",
+   "inicio": "2027-02-06",
+   "fin": "2027-02-06",
+   "estado": "Planificada",
+   "origen": "ejemplo"
   }
  ],
  "tecnicos": [
-  "Jordi",
+  "Marc",
   "Laia",
-  "Marc"
+  "Jordi"
  ]
 }
