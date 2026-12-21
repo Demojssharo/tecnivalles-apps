@@ -4883,7 +4883,7 @@ async function diarioGestoria(ano) {
     lista('Customer', ['name', 'customer_name', 'tax_id', 'subcuenta_contable'], [], null, 0), lista('Supplier', ['name', 'supplier_name', 'tax_id', 'subcuenta_contable'], [], null, 0)]);
   // Quien aún no tiene subcuenta recibe la siguiente libre (430000001…, 400000001…) y se guarda en su ficha: así el número no cambia nunca.
   for (const [dt, xs, raiz] of [['Customer', cli, '430'], ['Supplier', prov, '400']]) {
-    let n = Math.max(0, ...xs.map(x => +String(x.subcuenta_contable || '').slice(3) || 0));
+    let n = Math.max(0, ...xs.filter(x => String(x.subcuenta_contable || '').startsWith(raiz)).map(x => +String(x.subcuenta_contable).slice(3) || 0));
     for (const x of xs.filter(x => !x.subcuenta_contable && x.name !== E && gl.some(g => g.party === x.name))) { x.subcuenta_contable = raiz + String(++n).padStart(6, '0'); await fijar(dt, x.name, { subcuenta_contable: x.subcuenta_contable }); }
   }
   const A = Object.fromEntries(acc.map(a => [a.name, a])), T = { Customer: Object.fromEntries(cli.map(c => [c.name, c])), Supplier: Object.fromEntries(prov.map(c => [c.name, c])) };
@@ -4893,7 +4893,9 @@ async function diarioGestoria(ano) {
     const as = nAs[g.voucher_no] = nAs[g.voucher_no] || Object.keys(nAs).length + 1, t = g.party_type && T[g.party_type]?.[g.party];
     let cta = pgcDe(g.account); if (!cta) sinPgc.add(g.account);
     // La subcuenta del tercero va dentro de su cuenta: cliente 5 → 430000005 en clientes y 438000005 en anticipos; proveedor 3 → 400000003.
-    if (t && /^(43[0-8]|40[0-9]|41[0-9])/.test(cta) && !/^4009/.test(cta)) { if (t.subcuenta_contable) cta = cta.slice(0, 3) + String(t.subcuenta_contable).slice(3); else sinSub.add(g.party); }
+    // Clientes 430 y proveedores 400 / acreedores 410 (numeración de Onlevel): su subcuenta tal cual; anticipos (438 y 407) con el mismo número detrás.
+    if (t && /^(43\d|40\d|41\d)/.test(cta) && !/^4009/.test(cta)) { const sc = String(t.subcuenta_contable || '');
+      if (!sc) sinSub.add(g.party); else cta = /^(438|407)/.test(cta) ? cta.slice(0, 3) + sc.slice(3) : sc; }
     filas.push([g.posting_date.split('-').reverse().join('/'), as, g.voucher_no, cta, A[g.account]?.account_name || g.account, t ? (t.customer_name || t.supplier_name) : '', t?.tax_id || '', String(g.remarks || g.voucher_type).replace(/\s+/g, ' ').slice(0, 120), num(g.debit), num(g.credit)]);
   });
   const blob = new Blob(['\ufeff' + filas.map(f => f.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
