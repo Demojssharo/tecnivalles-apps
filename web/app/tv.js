@@ -364,7 +364,7 @@ const PERFILES_BASE = {
 const MAPA_PGC = {
   '1110': ['570000000', 'Caja, euros'], '1210': ['572000001', 'Bancos c/c'], '1310': ['430000000', 'Clientes'], '2130': ['438000000', 'Anticipos de clientes'],
   '1420': ['300000000', 'Mercaderías'], '2110': ['400000000', 'Proveedores'], '2210': ['400900000', 'Proveedores, albaranes pendientes de factura'], '2115': ['400900001', 'Proveedores, facturas pendientes de recibir'],
-  'VAT': ['477000000', 'H.P. IVA repercutido'], '4110': ['700000000', 'Ventas de mercaderías'], '4120': ['705000000', 'Prestaciones de servicios'], '5111': ['600000000', 'Compras de mercaderías (coste de lo vendido)'],
+  'VAT': ['477000022', 'IVA repercutido 21%'], '4110': ['700000000', 'Ventas de mercaderías'], '4120': ['705000000', 'Prestaciones de servicios'], '5111': ['600000000', 'Compras de mercaderías (coste de lo vendido)'],
   '5119': ['610000000', 'Variación de existencias de mercaderías'], '5120': ['607000000', 'Trabajos realizados por otras empresas'], '1410': ['300000001', 'Mercaderías (sin uso)'], '1610': ['460000000', 'Anticipos de remuneraciones'],
   '1651': ['548000000', 'Imposiciones a corto plazo'], '1660': ['480000000', 'Gastos anticipados'], '1670': ['540000000', 'Inversiones financieras a corto plazo'], '1710': ['219000000', 'Otro inmovilizado material'],
   '1720': ['217000000', 'Equipos para procesos de información'], '1730': ['216000000', 'Mobiliario'], '1740': ['216000001', 'Mobiliario y equipos de oficina'], '1750': ['213000000', 'Maquinaria'],
