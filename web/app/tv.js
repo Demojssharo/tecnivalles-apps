@@ -1754,7 +1754,8 @@ async function formParteRep(name) {
 // Factura de la reparación: mano de obra (TV-REP) a la tarifa por hora + material a su coste con el margen; queda en borrador para confirmarla.
 async function facturaReparacion(name) {
   const r = (D.reparaciones || []).find(x => x.name === name); if (!r) return;
-  if (!r.cliente) { const ya = (await lista('Customer', ['name'], [['customer_name', '=', r.nombre]], null, 1))[0];
+  if (!r.cliente) { const ya = (await lista('Customer', ['name', 'disabled'], [['customer_name', '=', r.nombre]], 'disabled asc', 1))[0];
+    if (ya?.disabled) await fijar('Customer', ya.name, { disabled: 0 }); // ficha de Onlevel en reserva: se reactiva
     r.cliente = ya?.name || (await crear({ doctype: 'Customer', customer_name: r.nombre, customer_type: 'Individual', customer_group: 'Individual', territory: 'Spain', mobile_no: r.telefono || null, email_id: r.email || null }).catch(async () => crear({ doctype: 'Customer', customer_name: r.nombre }))).name;
     await fijar('TV Reparacion', name, { cliente: r.cliente }); }
   const tax = await leer('Sales Taxes and Charges Template', CFG.impuestos).catch(() => null), k = 1 + margenRep() / 100;
