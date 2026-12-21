@@ -149,9 +149,14 @@ def montador():
                      "gender": "Male", "date_of_birth": "1990-01-01", "date_of_joining": "2026-01-01"}, enviar=False)["name"]
 
 
+_dias_horas = [0]
+
+
 def horas(pr, h, coste):
+    # Cada parte de horas en días distintos hacia atrás para que no se solapen
     emp = [{"name": montador()}]
-    ini = datetime.combine(date.today(), datetime.min.time()) + timedelta(hours=8)
+    _dias_horas[0] += 3
+    ini = datetime.combine(date.today() - timedelta(days=_dias_horas[0]), datetime.min.time()) + timedelta(hours=8)
     return insertar({"doctype": "Timesheet", "company": EMPRESA, "employee": emp[0]["name"], "parent_project": pr,
                      "time_logs": [{"activity_type": "Trabajo en obra", "from_time": ini.strftime("%Y-%m-%d %H:%M:%S"), "hours": h, "project": pr, "is_billable": 0, "costing_rate": coste}]})
 
