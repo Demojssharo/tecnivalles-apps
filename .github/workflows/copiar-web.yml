@@ -1,0 +1,22 @@
+name: Copiar web tecnivalles.com
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar páginas
+        run: |
+          mkdir -p web/home/src
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          for p in "" nosotros nuestros-productos ascensores-domesticos elevadores-verticales sillas-salvaescaleras plataformas-salvaescaleras montacargas contacto; do
+            n=${p:-inicio}
+            curl -sL -A "$UA" "https://tecnivalles.com/$p/" -o "web/home/src/$n.html" || true
+            echo "$n $(wc -c < web/home/src/$n.html)"
+          done
+      - name: Guardar
+        run: |
+          git config user.name "copia-web"; git config user.email "copia-web@users.noreply.github.com"
+          git add web/home/src && git commit -m "Copia de tecnivalles.com" && git push || echo "sin cambios"
