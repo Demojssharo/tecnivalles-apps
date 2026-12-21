@@ -113,9 +113,62 @@ class Rellena(dict):
         return ""
 
 
-def html(texto):
+def html(texto, asunto=""):
+    """Email con el aspecto de la app (negro, gris y rojo TECNI-VALLÈS), solo HTML y estilos en línea: sin imágenes que cargar.
+    Párrafos = bloques separados por línea en blanco; líneas «• …» = filas de lista; «texto: https://…» = botón;
+    «(+N %)» se marca en rojo (desviación) y «(-N %)» en verde."""
+    import re
     from html import escape
-    return "".join(f"<p>{escape(p).replace(chr(10), '<br>')}</p>" for p in texto.split("\n\n"))
+    INK, MUT, RULE, SOFT, RED, OK = "#111111", "#666666", "#e2e2e2", "#f4f4f2", "#e4002b", "#0a7d3e"
+    FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+
+    def marca(t):
+        t = escape(t)
+        t = re.sub(r"\((\+\d+[.,]?\d* ?%)\)", lambda m: f'<span style="background:{RED};color:#fff;border-radius:999px;padding:1px 8px;font-weight:700;font-size:12px;white-space:nowrap">{m.group(1)}</span>', t)
+        t = re.sub(r"\((-\d+[.,]?\d* ?%)\)", lambda m: f'<span style="background:{OK};color:#fff;border-radius:999px;padding:1px 8px;font-weight:700;font-size:12px;white-space:nowrap">{m.group(1)}</span>', t)
+        t = re.sub(r"(incidencia: [^·]+)", lambda m: f'<span style="color:{RED};font-weight:600">{m.group(1)}</span>', t)
+        return t
+
+    bloques = []
+    for par in [x for x in texto.strip().split("\n\n") if x.strip()]:
+        lineas = par.split("\n")
+        url = re.match(r"^(.*?):?\s*(https?://\S+)\s*$", lineas[-1]) if len(lineas) == 1 else None
+        if url:
+            etiqueta = url.group(1).strip().rstrip(":") or "Abrir"
+            bloques.append(f'<tr><td style="padding:8px 0 4px"><a href="{escape(url.group(2))}" style="display:inline-block;background:{INK};color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:6px">{escape(etiqueta)} →</a></td></tr>')
+            continue
+        filas = [l for l in lineas if l.startswith("• ")]
+        cabecera = [l for l in lineas if not l.startswith("• ")]
+        html_par = ""
+        if cabecera:
+            html_par += "".join(f'<p style="margin:0 0 6px;font-size:15px;line-height:1.55;color:{INK}">{marca(l)}</p>' for l in cabecera)
+        if filas:
+            items = "".join(f'<tr><td style="padding:9px 12px;border-top:1px solid {RULE};font-size:14px;line-height:1.5;color:{INK}">{marca(l[2:])}</td></tr>' for l in filas)
+            html_par += f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:{SOFT};border-left:4px solid {RED};margin:4px 0 0">{items}</table>'
+        bloques.append(f'<tr><td style="padding:0 0 14px">{html_par}</td></tr>')
+
+    titulo = escape(re.sub(r"^\[PRUEBA[^\]]*\]\s*", "", asunto)) if asunto else ""
+    aviso = ""
+    m = re.match(r"^\[PRUEBA · para ([^\]]+)\]", asunto or "")
+    if m:
+        aviso = f'<tr><td style="background:#fff7d6;border:1px solid #f1d27a;color:#6b4e00;font-size:12px;padding:8px 12px;border-radius:6px">Modo prueba · este email iría a <b>{escape(m.group(1))}</b></td></tr><tr><td style="height:14px"></td></tr>'
+    return f"""<div style="background:{SOFT};padding:24px 12px;font-family:{FONT}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid {RULE};border-top:6px solid {INK};border-collapse:separate">
+<tr><td style="padding:18px 24px 14px;border-bottom:1px solid {RULE}">
+  <div style="font-weight:800;font-size:20px;letter-spacing:.02em;color:{INK}">TECNI-VALLÈS</div>
+  <div style="font-size:12px;color:{MUT};margin-top:2px">Ascensores, elevadores y salvaescaleras</div>
+</td></tr>
+<tr><td style="padding:22px 24px 8px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {aviso}{f'<tr><td style="padding:0 0 14px;font-size:21px;font-weight:800;line-height:1.25;color:{INK}">{titulo}</td></tr>' if titulo else ''}
+  {''.join(bloques)}
+  </table>
+</td></tr>
+<tr><td style="padding:14px 24px 18px;border-top:1px solid {RULE};font-size:12px;line-height:1.5;color:{MUT}">
+  TECNI-VALLÈS · <a href="tel:+34900182838" style="color:{MUT}">900 18 28 38</a> (llamada gratuita) · Lunes a jueves 8:00–16:30, viernes 8:00–15:30<br>
+  Mensaje automático de la app de operaciones.
+</td></tr>
+</table></div>"""
 
 
 def main():
@@ -134,7 +187,7 @@ def main():
     log = []
     # Remitente: el del ERP (notifications@<servidor>), que sí está autorizado a enviar. Con «tu» Gmail como remitente,
     # Gmail lo trata como suplantación y no llega. Cuando haya cuenta de correo de la empresa, se pone en TV Ajustes.email_remitente.
-    remitente = aj.get("email_remitente") or f"TECNI-VALLÈS <notifications@{urlparse(URL).hostname}>"
+    remitente = aj.get("email_remitente") or f'"TECNI-VALLÈS" <notifications@{urlparse(URL).hostname}>'
 
     def enviar(clave, para, asunto, cuerpo, ref=None, adjunto=None, cliente=True):
         # Los de prueba se apuntan aparte: al pasar a envío real, la app pone «desde» = hoy y solo salen los nuevos.
@@ -154,7 +207,7 @@ def main():
         redirigido = prueba and not es_alias(para) and para != dir_email
         if redirigido:
             para, asunto = dir_email, f"[PRUEBA · para {real}] {asunto}"
-        datos = {"recipients": para, "subject": asunto, "content": html(cuerpo), "send_email": 1, "communication_medium": "Email", "sender": remitente}
+        datos = {"recipients": para, "subject": asunto, "content": html(cuerpo, asunto), "send_email": 1, "communication_medium": "Email", "sender": remitente}
         if ref:
             datos.update({"doctype": ref[0], "name": ref[1]})
         if adjunto:
