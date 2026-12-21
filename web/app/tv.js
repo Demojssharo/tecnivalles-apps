@@ -3638,6 +3638,9 @@ function formOferta(previo = {}, nombre) {
 async function asegurarCliente(nombre) {
   const ex = D.clientes.find(c => c.name === nombre || norm(c.customer_name) === norm(nombre));
   if (ex) return ex.name;
+  // Cliente que ya estaba en Onlevel (fichas en reserva, desactivadas): se reactiva y conserva su subcuenta 430.
+  const res = (await lista('Customer', ['name', 'customer_name', 'customer_type', 'email_id', 'mobile_no'], [['disabled', '=', 1], ['customer_name', '=', nombre.trim()]], null, 1).catch(() => []))[0];
+  if (res) { await fijar('Customer', res.name, { disabled: 0 }); D.clientes.push(res); toast(`${res.customer_name}: cliente de Onlevel reactivado con su subcuenta`); return res.name; }
   const ind = /^(fam[ií]lia|sr|sra|d\.|dña)\b/i.test(nombre);
   const c = await crear({ doctype: 'Customer', customer_name: nombre, customer_type: ind ? 'Individual' : 'Company', customer_group: ind ? 'Individual' : 'Commercial', territory: 'Spain' });
   D.clientes.push(c); return c.name;
