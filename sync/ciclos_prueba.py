@@ -387,7 +387,8 @@ def borrar():
         try:
             api("DELETE", f"/api/resource/{dt}/{n}"); borrados += 1
         except RuntimeError as e:
-            log(f"  ✘ no se pudo borrar {dt} {n}: {str(e)[:200]}")
+            if "DoesNotExistError" not in str(e):  # los abonos se borran junto con su factura
+                log(f"  ✘ no se pudo borrar {dt} {n}: {str(e)[:200]}")
     emps = [x["name"] for x in lista("Employee", ["name"], [["employee_name", "=", f"Montador ciclos {MARCA}"]], limite=0)]
     for dt, ns in (("Project", obras), ("Customer", clis), ("Supplier", sups), ("Employee", emps)):
         for n in ns:
