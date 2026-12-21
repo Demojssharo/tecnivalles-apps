@@ -1,0 +1,25 @@
+# Tres ciclos de prueba completos en ERPNext, comprobación de cuadre y borrado de sus documentos y asientos.
+name: Ciclos de prueba contables
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "crear | borrar | todo"
+        required: true
+        default: "crear"
+concurrency:
+  group: ciclos-prueba
+jobs:
+  ciclos:
+    runs-on: ubuntu-latest
+    env:
+      ERPNEXT_URL: ${{ secrets.ERPNEXT_URL }}
+      ERPNEXT_API_KEY: ${{ secrets.ERPNEXT_API_KEY }}
+      ERPNEXT_API_SECRET: ${{ secrets.ERPNEXT_API_SECRET }}
+      ACCION: ${{ inputs.accion }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python sync/ciclos_prueba.py
