@@ -330,6 +330,7 @@ const VISTAS = [
   ['usuarios', 'Usuarios', 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a4 4 0 0 1 0 7.8'],
   ['calendario', 'Calendario de montadores', ''],
   ['reparaciones', 'Reparaciones y mantenimiento', ''],
+  ['posventa', 'Tickets de posventa', 'M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z'],
   ['stock', 'Stock', ''],
   ['mensajes', 'Mensajes y avisos', 'M4 4h16v12H5.2L4 17.2zM8 9h8M8 12h5'],
   ['plantilla', 'Plantilla de obra', 'M4 6h16M4 12h10M4 18h6'],
@@ -343,6 +344,7 @@ const GRUPOS = [
   ['obras', 'Obras y montajes', 'M3 5h10M3 5v14M7 10h11M10 15h8M3 19h18', ['montajes', 'calendario', 'mismontajes', 'reparaciones', 'proyectos', 'gantt', 'entregas', 'montaje', 'control', 'rentabilidad', 'costes', 'margenes']],
   ['compras', 'Compras', 'M3 4h2l2.4 11h11.2L21 7H6.2M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01', ['compras', 'facturasprov', 'pagos', 'stock']],
   ['finanzas', 'Finanzas', 'M4 19V9M10 19V5M16 19v-8M22 19H2', ['facturacion', 'impagados', 'balance', 'pyg', 'caja', 'banco', 'impuestos']],
+  ['posventa', 'Posventa', 'M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z', ['posventa']],
   ['ajustes', 'Ajustes', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', ['equipo', 'catalogos', 'comprobaciones', 'circuito', 'pruebas', 'versiones', 'opciones', 'usuarios', 'mensajes', 'plantilla', 'ayuda']],
 ];
 // Perfiles: salen de los roles de ERPNext del usuario. La app oculta lo que no toca; la seguridad real la ponen los permisos de ERPNext.
@@ -353,10 +355,10 @@ const CAPACIDADES = [['costes', 'Ver costes y márgenes'], ['finanzas', 'Finanza
 const PERFILES_BASE = {
   direccion: { nombre: 'Dirección', vistas: '*', capac: ['costes', 'finanzas', 'ajustes'], roles: ['Sales Manager', 'Accounts Manager', 'Projects Manager', 'Purchase Manager', 'Sales User', 'Accounts User', 'Projects User', 'Purchase User', 'Stock User', 'Manufacturing Manager', 'HR User', 'Website Manager'] },
   administrador: { nombre: 'Administrador', vistas: '*', capac: ['costes', 'finanzas'], roles: ['Accounts Manager', 'Accounts User', 'Sales User', 'Purchase User', 'Stock User', 'Projects Manager', 'Projects User'] },
-  administracion: { nombre: 'Contabilidad', vistas: ['hoy', 'pedidos', 'balance', 'costes', 'margenes', 'montajes', 'catalogos', 'panel', 'facturacion', 'impagados', 'impuestos', 'compras', 'facturasprov', 'pagos', 'banco', 'pyg', 'caja', 'proyectos', 'equipo', 'comprobaciones', 'reparaciones', 'stock', 'ayuda'], capac: ['costes', 'finanzas'], roles: ['Accounts User', 'Purchase User'] },
-  comercial: { nombre: 'Comercial', vistas: ['hoy', 'pedidos', 'montajes', 'calendario', 'panel', 'clientes', 'expediente', 'configurador', 'solicitudes', 'visitas', 'ofertas', 'leads', 'catalogo', 'home', 'captacion', 'reparaciones', 'ayuda'], capac: [], roles: ['Sales User', 'Projects User'], soloLoSuyo: true },
-  proyectos: { nombre: 'Jefe de proyectos', vistas: ['hoy', 'pedidos', 'costes', 'margenes', 'montajes', 'calendario', 'mismontajes', 'catalogos', 'panel', 'clientes', 'expediente', 'proyectos', 'gantt', 'entregas', 'montaje', 'control', 'rentabilidad', 'compras', 'facturasprov', 'pagos', 'reparaciones', 'stock', 'ayuda'], capac: ['costes'], roles: ['Projects Manager', 'Projects User', 'Purchase User', 'Stock User'] },
-  tecnico: { nombre: 'Operario', vistas: ['mismontajes', 'montajes', 'calendario', 'montaje', 'gantt', 'entregas', 'reparaciones', 'stock', 'ayuda'], capac: [], roles: ['Projects User'] },
+  administracion: { nombre: 'Contabilidad', vistas: ['posventa', 'hoy', 'pedidos', 'balance', 'costes', 'margenes', 'montajes', 'catalogos', 'panel', 'facturacion', 'impagados', 'impuestos', 'compras', 'facturasprov', 'pagos', 'banco', 'pyg', 'caja', 'proyectos', 'equipo', 'comprobaciones', 'reparaciones', 'stock', 'ayuda'], capac: ['costes', 'finanzas'], roles: ['Accounts User', 'Purchase User'] },
+  comercial: { nombre: 'Comercial', vistas: ['posventa', 'hoy', 'pedidos', 'montajes', 'calendario', 'panel', 'clientes', 'expediente', 'configurador', 'solicitudes', 'visitas', 'ofertas', 'leads', 'catalogo', 'home', 'captacion', 'reparaciones', 'ayuda'], capac: [], roles: ['Sales User', 'Projects User'], soloLoSuyo: true },
+  proyectos: { nombre: 'Jefe de proyectos', vistas: ['posventa', 'hoy', 'pedidos', 'costes', 'margenes', 'montajes', 'calendario', 'mismontajes', 'catalogos', 'panel', 'clientes', 'expediente', 'proyectos', 'gantt', 'entregas', 'montaje', 'control', 'rentabilidad', 'compras', 'facturasprov', 'pagos', 'reparaciones', 'stock', 'ayuda'], capac: ['costes'], roles: ['Projects Manager', 'Projects User', 'Purchase User', 'Stock User'] },
+  tecnico: { nombre: 'Operario', vistas: ['posventa', 'mismontajes', 'montajes', 'calendario', 'montaje', 'gantt', 'entregas', 'reparaciones', 'stock', 'ayuda'], capac: [], roles: ['Projects User'] },
   consulta: { nombre: 'Consejo / asesor (solo lectura)', vistas: ['pedidos', 'balance', 'costes', 'margenes', 'panel', 'clientes', 'expediente', 'proyectos', 'gantt', 'control', 'rentabilidad', 'facturacion', 'impagados', 'impuestos', 'pyg', 'caja', 'ayuda'], capac: ['costes', 'finanzas'], roles: ['TV Consulta'] },
 };
 // Plan contable de 9 dígitos (PGC) aprobado el 18-dic-2026: número antiguo de ERPNext → [cuenta nueva, nombre]. Sirve para renumerar
@@ -1699,8 +1701,86 @@ function vReparaciones() {
     <td>${esc(r.tipo || '')}</td><td>${r.fecha_cita ? fmtHora(r.fecha_cita) : '—'}${r.tecnico ? '<br><small>' + esc(r.tecnico) + '</small>' : ''}</td><td><span class="tag ${CLS_REP[r.estado] ?? ''}">${esc(r.estado)}</span></td>
     <td class="n" style="white-space:nowrap">${r.estado === 'Pendiente de cita' ? `<button data-repcita="${esc(r.name)}">Dar cita</button>` : ['Citada', 'En curso'].includes(r.estado) ? `<button class="pri" data-repparte="${esc(r.name)}">Parte</button>` : r.estado === 'Hecha' && r.cobrar && !r.factura ? `<button class="pri" data-repfac="${esc(r.name)}">Preparar factura</button>` : r.factura ? enlaceErp('sales-invoice/' + encodeURIComponent(r.factura), r.factura) : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vacio">Nada por aquí.</p>'}`;
 }
-function formReparacion(name) {
-  const r = name === '+' ? { tipo: TIPOS_REP[0], estado: 'Pendiente de cita', cobrar: 1 } : (D.reparaciones || []).find(x => x.name === name); if (!r) return;
+// Posventa: los tickets de Helpdesk se crean, se siguen y se contestan desde la app, sin abrir Helpdesk.
+const TK_EST = { Open: 'Abierto', Replied: 'Respondido', Resolved: 'Resuelto', Closed: 'Cerrado' }, TK_CLS = { Open: 'amb', Replied: '', Resolved: 'ok', Closed: 'mut' };
+const TK_PRIO = { Urgent: 'Urgente', High: 'Alta', Medium: 'Media', Low: 'Baja' }, TK_TIPOS = ['Avería', 'Garantía', 'Reclamación', 'Mantenimiento', 'Consulta'];
+const tkAbierto = t => !['Resolved', 'Closed'].includes(t.status);
+const tkTarde = t => tkAbierto(t) && (t.agreement_status === 'Failed' || (t.resolution_by && new Date(String(t.resolution_by).replace(' ', 'T')) < new Date()));
+const textoPlano = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.trim(); };
+async function cargarTickets() {
+  st.tk = await lista('HD Ticket', ['name', 'subject', 'status', 'priority', 'ticket_type', 'customer', 'raised_by', 'opening_date', 'resolution_by', 'agreement_status', 'description', 'modified'], [], 'modified desc', 1000);
+}
+function vPosventa() {
+  if (!st.tk) { cargarTickets().then(pintar).catch(e => toast(e.message, true)); return '<h1>Posventa</h1><p class="vacio">Leyendo los tickets…</p>'; }
+  const T = st.tk, F = st.tkF || 'abiertos';
+  const filt = { abiertos: tkAbierto, tarde: tkTarde, resueltos: t => !tkAbierto(t), todos: () => true };
+  const xs = T.filter(filt[F] || filt.abiertos);
+  const chip = (f, t) => `<button class="chip ${F === f ? 'on' : ''}" data-tkf="${f}">${t} · ${T.filter(filt[f]).length}</button>`;
+  return `<div class="bar" style="margin:0"><h1 style="margin:0">Tickets de posventa</h1><button class="pri" data-tk="+" style="margin-left:auto">+ Ticket</button></div>
+  <p class="lead">Averías, garantías y reclamaciones de clientes. Se guardan en Helpdesk, pero aquí se abren, se contestan y se cierran sin salir de la app. Si hay que ir a la obra, «Crear reparación» lo pasa a Reparaciones con los datos del ticket.</p>
+  <div class="bar">${chip('abiertos', 'Abiertos')}${chip('tarde', 'Fuera de plazo')}${chip('resueltos', 'Resueltos')}${chip('todos', 'Todos')}</div>
+  ${xs.length ? `<div class="tabla"><table><thead><tr><th>Ticket</th><th>Cliente</th><th>Tipo</th><th>Prioridad</th><th>Abierto</th><th>Estado</th><th class="n"></th></tr></thead><tbody>${xs.map(t => {
+    const rep = (D.reparaciones || []).find(r => r.ticket === t.name);
+    return `<tr><td><button class="lnk" data-tk="${esc(t.name)}"><b>#${esc(t.name)}</b> ${esc(t.subject || '')}</button>${t.raised_by ? `<br><small>${esc(t.raised_by)}</small>` : ''}</td>
+    <td>${esc(t.customer || '—')}</td><td>${esc(t.ticket_type || '—')}</td><td>${t.priority === 'Urgent' || t.priority === 'High' ? `<span class="tag red">${esc(TK_PRIO[t.priority])}</span>` : esc(TK_PRIO[t.priority] || t.priority || '—')}</td>
+    <td>${fmt(t.opening_date)}${tkTarde(t) ? '<br><span class="tag red">fuera de plazo</span>' : ''}</td><td><span class="tag ${TK_CLS[t.status] ?? ''}">${esc(TK_EST[t.status] || t.status)}</span></td>
+    <td class="n" style="white-space:nowrap">${rep ? `<button class="lnk" data-repedit="${esc(rep.name)}">🔧 ${esc(rep.name)}</button>` : tkAbierto(t) ? `<button data-tkrep="${esc(t.name)}">Crear reparación</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
+    : `<p class="vacio">${F === 'abiertos' ? 'No hay tickets abiertos.' : 'No hay tickets en este filtro.'} Para abrir uno, pulsa «+ Ticket».</p>`}`;
+}
+// Cliente de Helpdesk enlazado al cliente de ERPNext (se crea la primera vez).
+async function clienteHelpdesk(nombre) {
+  if (!nombre) return null;
+  const ya = (await lista('HD Customer', ['name'], [['name', '=', nombre]], null, 1).catch(() => []))[0]; if (ya) return ya.name;
+  const erp = (D.clientes || []).find(c => c.customer_name === nombre || c.name === nombre);
+  return (await crear({ doctype: 'HD Customer', customer_name: nombre, erpnext_customer: erp?.name || null })).name;
+}
+async function formTicket(name) {
+  const nuevo = name === '+', t = nuevo ? { status: 'Open', priority: 'Medium', ticket_type: 'Avería' } : (st.tk || []).find(x => x.name === name);
+  if (!t) return;
+  const [msgs, notas] = nuevo ? [[], []] : await Promise.all([
+    lista('Communication', ['name', 'sender', 'recipients', 'content', 'sent_or_received', 'creation'], [['reference_doctype', '=', 'HD Ticket'], ['reference_name', '=', name]], 'creation asc', 200).catch(() => []),
+    lista('HD Ticket Comment', ['name', 'commented_by', 'content', 'creation'], [['reference_ticket', '=', name]], 'creation asc', 200).catch(() => [])]);
+  const hilo = [...msgs.map(m => ({ f: m.creation, q: m.sent_or_received === 'Sent' ? 'TECNI-VALLÈS → ' + (m.recipients || '') : (m.sender || 'Cliente'), txt: textoPlano(m.content), int: false })),
+    ...notas.map(n => ({ f: n.creation, q: 'Nota interna · ' + (n.commented_by || ''), txt: textoPlano(n.content), int: true }))].sort((a, b) => a.f.localeCompare(b.f));
+  const sel = (n, obj, v) => `<select name="${n}">${Object.entries(obj).map(([k, l]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const tipos = TK_TIPOS.includes(t.ticket_type) || !t.ticket_type ? TK_TIPOS : [t.ticket_type, ...TK_TIPOS];
+  abrirCajon(nuevo ? 'Nuevo ticket de posventa' : `Ticket #${t.name} · ${t.subject || ''}`, `
+   ${nuevo ? `<div class="dos"><label>Cliente<input name="cliente" list="tv-tkcli" placeholder="Nombre del cliente"><datalist id="tv-tkcli">${(D.clientes || []).map(c => `<option>${esc(c.customer_name)}</option>`).join('')}</datalist></label>
+     <label>Email del cliente <small>recibe las respuestas</small><input name="email" type="email"></label></div>
+     <label>Asunto<input name="subject" required placeholder="Ej.: la plataforma se para entre plantas"></label>
+     <label>Qué pasa <small>teléfono, dirección, equipo…</small><textarea name="descripcion" rows="4"></textarea></label>`
+   : `<p class="lead" style="font-size:13px;margin:0 0 8px">${esc(t.customer || 'Sin cliente')}${t.raised_by ? ' · ' + esc(t.raised_by) : ''} · abierto ${fmt(t.opening_date)}${t.resolution_by ? ' · resolver antes del ' + fmtHora(t.resolution_by) : ''}</p>
+     ${t.description ? `<div class="aviso" style="white-space:pre-wrap;margin:0 0 10px">${esc(textoPlano(t.description))}</div>` : ''}
+     ${hilo.length ? `<div style="max-height:260px;overflow:auto;margin-bottom:10px">${hilo.map(h => `<div style="border-left:3px solid ${h.int ? '#f59e0b' : '#94a3b8'};padding:4px 10px;margin:6px 0"><small>${esc(h.q)} · ${fmtHora(h.f)}</small><div style="white-space:pre-wrap">${esc(h.txt)}</div></div>`).join('')}</div>` : '<p class="vacio" style="margin:0 0 10px">Aún no hay respuestas ni notas.</p>'}`}
+   <div class="dos"><label>Tipo<select name="ticket_type">${tipos.map(x => `<option ${x === t.ticket_type ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label><label>Prioridad${sel('priority', TK_PRIO, t.priority)}</label></div>
+   ${nuevo ? '' : `<label>Estado${sel('status', TK_EST, t.status)}</label>
+   <label>Responder al cliente <small>${t.raised_by ? 'se envía por email a ' + esc(t.raised_by) : 'el ticket no tiene email: escribe una nota interna'}</small><textarea name="respuesta" rows="3" ${t.raised_by ? '' : 'disabled'}></textarea></label>
+   <label>Nota interna <small>solo la ve el equipo</small><textarea name="nota" rows="2"></textarea></label>`}`,
+  `<button type="button" data-cerrar>Cancelar</button>${nuevo ? '' : (D.reparaciones || []).some(r => r.ticket === t.name) ? '' : `<button type="button" data-tkrep="${esc(t.name)}">Crear reparación</button>`}<button class="pri" type="submit">${nuevo ? 'Crear ticket' : 'Guardar'}</button>`,
+  async f => {
+    const d = Object.fromEntries(new FormData(f));
+    if (nuevo) {
+      const doc = { doctype: 'HD Ticket', subject: d.subject.trim(), description: `<p>${esc(d.descripcion || '').replace(/\n/g, '<br>')}</p>`, ticket_type: d.ticket_type, priority: d.priority, status: 'Open', raised_by: (d.email || '').trim() || USUARIO.id, customer: await clienteHelpdesk((d.cliente || '').trim()) };
+      const n = await crear(doc); st.tk.unshift(n); toast(`Ticket #${n.name} creado`);
+    } else {
+      const cambios = { ticket_type: d.ticket_type, priority: d.priority, status: d.status };
+      if ((d.respuesta || '').trim()) {
+        await call('frappe.core.doctype.communication.email.make', { doctype: 'HD Ticket', name: t.name, subject: `Re: ${t.subject} [#${t.name}]`, content: `<p>${esc(d.respuesta.trim()).replace(/\n/g, '<br>')}</p>`, recipients: t.raised_by, send_email: 1, communication_medium: 'Email', sent_or_received: 'Sent' });
+        if (cambios.status === 'Open') cambios.status = 'Replied';
+      }
+      if ((d.nota || '').trim()) await crear({ doctype: 'HD Ticket Comment', reference_ticket: t.name, commented_by: USUARIO.id, content: `<p>${esc(d.nota.trim()).replace(/\n/g, '<br>')}</p>` });
+      await fijar('HD Ticket', t.name, cambios); Object.assign(t, cambios); toast((d.respuesta || '').trim() ? 'Respuesta enviada al cliente' : 'Ticket guardado');
+    }
+    D.tickets = (st.tk || []).filter(tkAbierto); pintar();
+  });
+}
+// Del ticket a una reparación: cliente, email y avería pasan a la ficha; el ticket queda enlazado.
+function ticketAReparacion(name) {
+  const t = (st.tk || D.tickets || []).find(x => x.name === name); if (!t) return;
+  formReparacion('+', { nombre: t.customer || '', email: t.raised_by && t.raised_by !== USUARIO.id ? t.raised_by : '', averia: [t.subject, textoPlano(t.description)].filter(Boolean).join('\n'), ticket: t.name, tipo: t.ticket_type === 'Garantía' ? 'Garantía' : t.ticket_type === 'Mantenimiento' ? 'Mantenimiento preventivo' : TIPOS_REP[0], cobrar: t.ticket_type === 'Garantía' ? 0 : 1 });
+}
+function formReparacion(name, pre = {}) {
+  const r = name === '+' ? { tipo: TIPOS_REP[0], estado: 'Pendiente de cita', cobrar: 1, ...pre } : (D.reparaciones || []).find(x => x.name === name); if (!r) return;
   const clientes = [...new Set(D.pedidos.map(s => s.customer).filter(Boolean))];
   abrirCajon(name === '+' ? 'Nueva reparación' : `${r.name} · ${sinDemo(r.nombre)}`, `
    <div class="dos"><label>Tipo<select name="tipo">${TIPOS_REP.map(t => `<option ${t === r.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Estado<select name="estado">${ESTADOS_REP.map(t => `<option ${t === r.estado ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
@@ -4739,6 +4819,7 @@ function resultadosBusqueda(q) {
 }
 const haceTxt = d => { if (!d) return ''; const s = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000)); return s < 60 ? `hace ${s} s` : s < 3600 ? `hace ${Math.round(s / 60)} min` : d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); };
 const barraSuperior = () => (CANAL === 'pruebas' ? `<div class="aviso-pruebas">Estás en la <b>versión de pruebas</b> de la app: lo que hagas se guarda en los datos reales de ERPNext. <a href="?canal=produccion">Volver a la versión normal</a></div>` : '') + `<div class="topb"><button class="hamb" data-act="menu">☰ Menú</button><button class="hamb" data-act="bot">💬 Asistente</button>
+   <nav aria-label="ERPNext" class="nav-erp"><a href="/desk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>ERPNext completo</a></nav>
   <div class="bq"><label for="tv-bq" class="vh">Buscar</label><input id="tv-bq" data-busca autocomplete="off" placeholder="Buscar cliente, pedido, factura u obra" value="${esc(st.bq || '')}"><span class="kbd">⌘K</span><div class="bq-res" ${st.bq && st.bqAbierto ? '' : 'hidden'}>${st.bqAbierto ? resultadosBusqueda(st.bq) : ''}</div></div>
   <span class="fresco"><i></i><span id="tv-fresco">Actualizado ${haceTxt(D.actualizado)}</span></span></div>`;
 // Detección de cambios: cada minuto mira la última modificación de los documentos clave; si algo cambió en ERPNext, recarga sin perder la vista.
@@ -4758,7 +4839,7 @@ function bandejaHoy() {
   // Posventa (Helpdesk): tickets abiertos y los que han pasado su plazo de respuesta o de resolución.
   if ((D.tickets || []).length && !USUARIO.perfiles.every(p => p === 'consulta')) {
     const ahora = new Date(), tk = D.tickets, tarde = tk.filter(t => t.agreement_status === 'Failed' || (t.resolution_by && new Date(t.resolution_by.replace(' ', 'T')) < ahora) || (t.agreement_status === 'First Response Due' && t.response_by && new Date(t.response_by.replace(' ', 'T')) < ahora));
-    add('Posventa', tarde.length ? 'red' : '', `${tk.length} ticket(s) abierto(s) en Helpdesk${tarde.length ? ` · <b>${tarde.length} fuera de plazo</b>: ${tarde.slice(0, 3).map(t => esc(t.subject || t.name)).join(' · ')}` : ''}`, fmt(tk[0].opening_date), `<a class="btn${tarde.length ? ' pri' : ''}" href="/helpdesk/tickets" target="_blank" rel="noopener">Abrir Helpdesk</a>`, tarde.length ? 0 : 5);
+    add('Posventa', tarde.length ? 'red' : '', `${tk.length} ticket(s) de posventa abierto(s)${tarde.length ? ` · <b>${tarde.length} fuera de plazo</b>: ${tarde.slice(0, 3).map(t => esc(t.subject || t.name)).join(' · ')}` : ''}`, fmt(tk[0].opening_date), `<a class="btn${tarde.length ? ' pri' : ''}" href="#posventa">Ver tickets</a>`, tarde.length ? 0 : 5);
   }
   // Impagados: facturas vencidas a las que toca dar el siguiente paso de reclamación.
   if (fin) vencidas().filter(tocaReclamar).forEach(f => add('Impagado', f.dias > 60 ? 'red' : 'amb', `<b>${esc(sinDemo(f.customer))}</b> — ${eur(f.outstanding_amount)} vencidos hace ${f.dias} días${f.reclamacion_nivel ? ' · último: ' + esc(f.reclamacion_nivel) : ' · sin reclamar'}`, fmt(f.due_date), `<button data-reclamar="${esc(f.name)}">${esc((siguientePaso(f) || '').replace(/^\d · /, ''))}</button>`, f.dias > 60 ? 1 : 3));
@@ -5268,7 +5349,7 @@ function pintar() {
   document.querySelectorAll('#tv nav a[data-g]').forEach(a => a.classList.toggle('on', a.dataset.g === gr[0]));
   const m = $('#tv-main');
   if (!D.cargado) { m.innerHTML = vCargando(); return; }
-  const f = { hoy: vHoy, pedidos: vPedidos, balance: vBalance, costes: vCostes, margenes: vMargenes, circuito: vCircuito, pruebas: vPruebas, mismontajes: vMisMontajes, montajes: vMontajes, catalogos: vCatalogos, comprobaciones: vComprobaciones, versiones: vVersiones, equipo: vEquipo, caja: vCaja, proyectos: vProyectos, rentabilidad: vRentabilidad, pyg: vPyG, compras: vCompras, facturasprov: vFacturasProv, pagos: vPagosProv, banco: vBanco, configurador: vConfigurador, opciones: vOpciones, clientes: vClientes, expediente: vExpediente, dossier: vDossier, mensajes: vMensajes, impagados: vImpagados, impuestos: vImpuestos, calendario: vCalendario, reparaciones: vReparaciones, stock: vStock, facturacion: vFacturacion, captacion: vCaptacion, visitas: vVisitas, plantilla: vPlantilla, control: vControl, usuarios: vUsuarios, ayuda: vAyuda, home: vHome, solicitudes: vSolicitudes, panel: vPanel, catalogo: vCatalogo, leads: vLeads, ofertas: vOfertas, gantt: vGantt, entregas: vEntregas, montaje: vMontaje }[st.vista];
+  const f = { hoy: vHoy, pedidos: vPedidos, balance: vBalance, costes: vCostes, margenes: vMargenes, circuito: vCircuito, pruebas: vPruebas, mismontajes: vMisMontajes, montajes: vMontajes, catalogos: vCatalogos, comprobaciones: vComprobaciones, versiones: vVersiones, equipo: vEquipo, caja: vCaja, proyectos: vProyectos, rentabilidad: vRentabilidad, pyg: vPyG, compras: vCompras, facturasprov: vFacturasProv, pagos: vPagosProv, banco: vBanco, configurador: vConfigurador, opciones: vOpciones, clientes: vClientes, expediente: vExpediente, dossier: vDossier, mensajes: vMensajes, impagados: vImpagados, impuestos: vImpuestos, calendario: vCalendario, reparaciones: vReparaciones, posventa: vPosventa, stock: vStock, facturacion: vFacturacion, captacion: vCaptacion, visitas: vVisitas, plantilla: vPlantilla, control: vControl, usuarios: vUsuarios, ayuda: vAyuda, home: vHome, solicitudes: vSolicitudes, panel: vPanel, catalogo: vCatalogo, leads: vLeads, ofertas: vOfertas, gantt: vGantt, entregas: vEntregas, montaje: vMontaje }[st.vista];
   if (!USUARIO.empleado) { m.innerHTML = vHome(); return; }
   const tabsV = gr[3].filter(puedeVer);
   const tabs = tabsV.length > 1 ? `<div class="tabs" role="tablist">${tabsV.map(v => { const n = v === 'solicitudes' ? (D.solicitudes || []).filter(x => x.estado === 'Nueva').length : 0; return `<button role="tab" data-v="${v}" class="${v === st.vista || (v === 'clientes' && st.vista === 'expediente') ? 'on' : ''}">${esc(VISTAS.find(x => x[0] === v)[1])}${n ? ` <span class="bdg">${n}</span>` : ''}${GUIAS[v] ? `<span class="guia-i" data-guia="${v}" role="button" tabindex="0" aria-label="Cómo se usa ${esc(GUIAS[v].t)}" title="Cómo se usa">i</span>` : ''}</button>`; }).join('')}</div>` : '';
@@ -5307,7 +5388,7 @@ async function unaVez(clave, boton, fn) { if (enCurso.has(clave)) return; enCurs
 function eventos() {
   const root = $('#tv');
   root.addEventListener('click', e => {
-    const t = e.target.closest('[data-cuadre],[data-cierre],[data-cmplimpiar],[data-cfgok],[data-reserva],[data-irped],[data-comsel],[data-cajsel],[data-pedsel],[data-pedf],[data-hoyf],[data-irv],[data-enlaceparte],[data-enlacenuevo],[data-parteext],[data-mmparte],[data-ocper],[data-mgr],[data-mest],[data-costesexp],[data-usarest],[data-mvista],[data-msem],[data-mmini],[data-mmfin],[data-facmodo],[data-ffped],[data-editpct],[data-programar],[data-mverprov],[data-addmontador],[data-addmant],[data-pedirprov],[data-usarversion],[data-reparto],[data-altodas],[data-vfil],[data-rper],[data-rcanal],[data-aging],[data-pygver],[data-fprj],[data-editarpo],[data-confirmarfac],[data-borrarfac],[data-guia],[data-tipou],[data-tomadatos],[data-dossier],[data-calsem],[data-reclamar],[data-ctlm],[data-horas],[data-repedit],[data-repcita],[data-repparte],[data-repfac],[data-repf],[data-recibirpo],[data-stpedir],[data-stajustar],[data-msgprueba],[data-msgdef],[data-fichar],[data-tipoedit],[data-tipoborrar],[data-vervideo],[data-videoedit],[data-irayuda],[data-confirmarvarias],[data-nota],[data-cfgpreset],[data-ffacv],[data-cerrarprj],[data-leadst],[data-entregar],[data-parte],[data-rentp],[data-recibir],[data-cobro],[data-validarcobro],[data-facturar],[data-confirmarpo],[data-facprov],[data-validarfacprov],[data-pagoprov],[data-validarpago],[data-fcompras],[data-cfgfam],[data-cfgitem],[data-cfgop],[data-configurar],[data-reconf],[data-exp],[data-ffac],[data-vercerrados],[data-fof],[data-revisar-of],[data-fvis],[data-visita],[data-visagendar],[data-visrealizada],[data-viscancelar],[data-visoferta],[data-solirvisita],[data-quitarpl],[data-adddoc],[data-quitardoc],[data-firmar],[data-firmaremota],[data-pdffirmado],[data-verresumen],[data-nuevafase],[data-borrarfase],[data-plantilla],[data-uact],[data-llamar],[data-sollead],[data-hprod],[data-pedir],[data-fcat],[data-fsol],[data-sol],[data-solvisita],[data-soloferta],[data-solcompra],[data-solestado],[data-v],[data-act],[data-per],[data-fam],[data-prod],[data-ofertar],[data-ofe],[data-ofcli],[data-enviar],[data-editar-of],[data-aceptar],[data-irgantt],[data-tipo],[data-tarea],[data-mes],[data-hecha],[data-tec],[data-copiar],[data-cerrar]');
+    const t = e.target.closest('[data-cuadre],[data-cierre],[data-cmplimpiar],[data-cfgok],[data-reserva],[data-irped],[data-comsel],[data-cajsel],[data-pedsel],[data-pedf],[data-hoyf],[data-irv],[data-enlaceparte],[data-enlacenuevo],[data-parteext],[data-mmparte],[data-ocper],[data-mgr],[data-mest],[data-costesexp],[data-usarest],[data-mvista],[data-msem],[data-mmini],[data-mmfin],[data-facmodo],[data-ffped],[data-editpct],[data-programar],[data-mverprov],[data-addmontador],[data-addmant],[data-pedirprov],[data-usarversion],[data-reparto],[data-altodas],[data-vfil],[data-rper],[data-rcanal],[data-aging],[data-pygver],[data-fprj],[data-editarpo],[data-confirmarfac],[data-borrarfac],[data-guia],[data-tipou],[data-tomadatos],[data-dossier],[data-calsem],[data-reclamar],[data-ctlm],[data-horas],[data-repedit],[data-tk],[data-tkf],[data-tkrep],[data-repcita],[data-repparte],[data-repfac],[data-repf],[data-recibirpo],[data-stpedir],[data-stajustar],[data-msgprueba],[data-msgdef],[data-fichar],[data-tipoedit],[data-tipoborrar],[data-vervideo],[data-videoedit],[data-irayuda],[data-confirmarvarias],[data-nota],[data-cfgpreset],[data-ffacv],[data-cerrarprj],[data-leadst],[data-entregar],[data-parte],[data-rentp],[data-recibir],[data-cobro],[data-validarcobro],[data-facturar],[data-confirmarpo],[data-facprov],[data-validarfacprov],[data-pagoprov],[data-validarpago],[data-fcompras],[data-cfgfam],[data-cfgitem],[data-cfgop],[data-configurar],[data-reconf],[data-exp],[data-ffac],[data-vercerrados],[data-fof],[data-revisar-of],[data-fvis],[data-visita],[data-visagendar],[data-visrealizada],[data-viscancelar],[data-visoferta],[data-solirvisita],[data-quitarpl],[data-adddoc],[data-quitardoc],[data-firmar],[data-firmaremota],[data-pdffirmado],[data-verresumen],[data-nuevafase],[data-borrarfase],[data-plantilla],[data-uact],[data-llamar],[data-sollead],[data-hprod],[data-pedir],[data-fcat],[data-fsol],[data-sol],[data-solvisita],[data-soloferta],[data-solcompra],[data-solestado],[data-v],[data-act],[data-per],[data-fam],[data-prod],[data-ofertar],[data-ofe],[data-ofcli],[data-enviar],[data-editar-of],[data-aceptar],[data-irgantt],[data-tipo],[data-tarea],[data-mes],[data-hecha],[data-tec],[data-copiar],[data-cerrar]');
     if (!t || t.closest('#tv-bot')) return;
     const ds = t.dataset;
     if (ds.cerrar !== undefined && (t.matches('.velo') || t.tagName === 'BUTTON')) { cerrarCajon(); return; }
@@ -5361,6 +5442,9 @@ function eventos() {
     else if (ds.repparte) accion(() => formParteRep(ds.repparte));
     else if (ds.repfac) accion(() => facturaReparacion(ds.repfac));
     else if (ds.repf) { st.repF = ds.repf; pintar(); }
+    else if (ds.tk) formTicket(ds.tk);
+    else if (ds.tkf) { st.tkF = ds.tkf; pintar(); }
+    else if (ds.tkrep) ticketAReparacion(ds.tkrep);
     else if (ds.recibirpo) accion(() => recibirCompra(ds.recibirpo));
     else if (ds.stpedir) formCompraSinObra({ item: ds.stpedir, destino: 'Almacén' });
     else if (ds.stajustar) formRecuento(ds.stajustar);
@@ -5766,8 +5850,7 @@ async function iniciar() {
   else USUARIO.puedeSimular = USUARIO.perfiles.includes('direccion');
   root.innerHTML = `<aside><div class="marca"><b>TECNI-VALLÈS</b><small>Operativa · ERPNext</small></div>
    <nav aria-label="Secciones">${GRUPOS.map(([g, t, d, vs]) => [g, t, d, vs.filter(puedeVer)]).filter(x => x[3].length).map(([g, t, d, vs]) => `<a href="#${vs[0]}" data-v="${vs[0]}" data-g="${g}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')}
-   <a href="/desk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>ERPNext completo</a>
-   <a href="/helpdesk" target="_blank" rel="noopener" title="Averías, garantías y reclamaciones de clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg>Tickets (posventa)${(D.tickets || []).length ? ` <span class="bdg">${D.tickets.length}</span>` : ''}</a></nav>
+</nav>
    <button id="tv-bot-btn" type="button" aria-label="Abrir asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Asistente</button>
    <div class="pie"><span id="tv-user"></span><span id="tv-perfil">Todo se lee y guarda en ERPNext en directo.</span></div></aside>
    <main id="tv-main" tabindex="-1"></main>`;
