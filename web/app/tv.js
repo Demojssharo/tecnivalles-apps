@@ -837,6 +837,7 @@ function barrasMes(act, ant, fmtV = eur) {
      <text x="${x + bw / 2}" y="${H + 13}" font-size="10" text-anchor="middle" fill="#6b7280">${new Date(2000, i, 1).toLocaleDateString('es-ES', { month: 'narrow' })}</text></g>`; }).join('')}</svg>
    <small style="color:var(--mut)"><span style="display:inline-block;width:9px;height:9px;background:#A0141D"></span> ${HOY.getFullYear()} · <span style="display:inline-block;width:9px;height:9px;background:#c9cdd3"></span> ${HOY.getFullYear() - 1}</small>`;
 }
+const pct1 = v => v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
 function vEmpresa() {
   const K = cuadro(), per = K.per, a = HOY.getFullYear();
   const desplaza = s => s.replace(/^\d{4}/, String(a - 1)), perAnt = { ini: desplaza(per.ini), fin: desplaza(per.fin) };
@@ -866,12 +867,12 @@ function vEmpresa() {
   html.push(cab('1 · Ventas', 'pedidos'), `<div class="kpis">
    ${kpi('Ventas firmadas (sin IVA)', eur(suma(ped, 'net_total')), `${ped.length} pedido(s)`, delta(suma(ped, 'net_total'), pedA.length ? suma(pedA, 'net_total') : null))}
    ${kpi('Ofertas hechas', ofe.length, eur(suma(ofe, 'net_total')))}
-   ${kpi('Conversión', ofe.length ? Math.round(ped.length / ofe.length * 100) + ' %' : '—', 'pedidos ÷ ofertas del periodo')}
+   ${kpi('Conversión', ofe.length ? Math.round(ofe.filter(q => q.status === 'Ordered' || q.estado_firma === 'Firmada').length / ofe.length * 100) + ' %' : '—', 'ofertas del periodo ya firmadas')}
    ${kpi('Ofertas abiertas', eur(suma(abiertas, 'net_total')), `${abiertas.length} pendientes de firma`)}</div>
    <div style="margin-top:10px">${barrasMes(porMes(a), porMes(a - 1))}</div>`);
   html.push(cab('2 · Producción y entregas', 'gantt', 'Ver Gantt'), `<div class="kpis">
-   ${kpi('Obras en fabricación', prodHoy.length, `${prod.length} con fase de producción abierta`)}
-   ${kpi('Fabricación con retraso', `<span style="color:${prodTarde.length ? 'var(--red)' : 'inherit'}">${prodTarde.length}</span>`, 'fase pasada de fecha')}
+   ${kpi('Obras en fabricación', new Set(prodHoy.map(x => x.p.name)).size, `${new Set(prod.map(x => x.p.name)).size} con producción pendiente`)}
+   ${kpi('Obras con fabricación retrasada', `<span style="color:${prodTarde.length ? 'var(--red)' : 'inherit'}">${new Set(prodTarde.map(x => x.p.name)).size}</span>`, 'alguna fase pasada de fecha')}
    ${kpi('Entregas próximos 30 días', entProx.length, entProx[0] ? `la primera el ${fmt(entProx[0].fecha)}` : 'ninguna')}
    ${kpi('Entregas en plazo', entHechas.length ? Math.round(entPlazo.length / entHechas.length * 100) + ' %' : '—', `${entHechas.length} entregada(s) en el periodo`)}</div>
    ${prodTarde.length || comprasTarde.length ? tabla([...prodTarde.slice(0, 5).map(({ p, t }) => `<tr><td><span class="tag red">Retraso</span></td><td>${esc(sinDemo(p.customer || p.name))}</td><td>${esc(sinNum(t.subject))}</td><td class="n">debía acabar el ${fmt(fin(t))}</td></tr>`),
@@ -890,10 +891,10 @@ function vEmpresa() {
       const peores = abiertasO.filter(o => !o.sinPres && o.r.T.venta).sort((x, y) => x.pctProy - y.pctProy).slice(0, 5);
       html.push(cab('4 · Rentabilidad', 'rentabilidad'), `<div class="kpis">
        ${kpi('Ingresos contables', eur(res.ing), 'facturas confirmadas, sin IVA')}
-       ${kpi('Resultado', `<span style="color:${resultado < 0 ? 'var(--red)' : 'inherit'}">${eur(resultado)}</span>`, res.ing ? `${(resultado / res.ing * 100).toFixed(1)} % sobre ingresos` : 'ingresos − gastos')}
-       ${kpi('Margen de las obras', mObras == null ? '—' : mObras.toFixed(1) + ' %', `objetivo ${CFG.margenObjetivo} %`)}
+       ${kpi('Resultado', `<span style="color:${resultado < 0 ? 'var(--red)' : 'inherit'}">${eur(resultado)}</span>`, res.ing ? `${pct1(resultado / res.ing * 100)} sobre ingresos` : 'ingresos − gastos')}
+       ${kpi('Margen de las obras', mObras == null ? '—' : pct1(mObras), `objetivo ${CFG.margenObjetivo} %`)}
        ${kpi('Obras en rojo', `<span style="color:${criticas.length ? 'var(--red)' : 'inherit'}">${criticas.length}</span>`, `de ${abiertasO.length} abiertas`)}</div>
-       ${peores.length ? `<p class="lead" style="margin:10px 0 4px;font-size:13px">Obras abiertas con menos margen previsto al cierre:</p>` + tabla(peores.map(o => `<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${o.sem === 'red' ? '#c62828' : o.sem === 'amb' ? '#e0a100' : '#2e7d32'}"></span> ${esc(sinDemo(o.p.customer || o.p.name))}</td><td class="n">${eur(o.r.T.venta)}</td><td class="n" style="color:${o.pctProy < CFG.margenObjetivo ? 'var(--red)' : 'inherit'}">${o.pctProy.toFixed(1)} %</td><td><small>${esc(o.motivo || '')}</small></td></tr>`), '') : ''}`);
+       ${peores.length ? `<p class="lead" style="margin:10px 0 4px;font-size:13px">Obras abiertas con menos margen previsto al cierre:</p>` + tabla(peores.map(o => `<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${o.sem === 'red' ? '#c62828' : o.sem === 'amb' ? '#e0a100' : '#2e7d32'}"></span> ${esc(sinDemo(o.p.customer || o.p.name))}</td><td class="n">${eur(o.r.T.venta)}</td><td class="n" style="color:${o.pctProy < CFG.margenObjetivo ? 'var(--red)' : 'inherit'}">${pct1(o.pctProy)}</td><td><small>${esc(o.motivo || '')}</small></td></tr>`), '') : ''}`);
       if (puede('finanzas')) {
         const P30 = prevision(30), P90 = prevision(90), caja = K.C.saldoCaja, pend = pendientesCobro();
         const vencidas = (D.facturas || []).filter(f => f.docstatus === 1 && f.outstanding_amount > 0.5 && f.due_date && f.due_date < hoy);
