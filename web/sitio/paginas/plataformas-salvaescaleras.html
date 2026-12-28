@@ -10,11 +10,11 @@
 
 
 <title>Plataformas salvaescaleras - Tecnivalles</title>
-<link href="https://tecnivalles.com/plataformas-salvaescaleras/" rel="canonical"/>
+<link href="https://tecnivalles.com/plataformas-salvaescaleras" rel="canonical"/>
 <meta content="es_ES" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="Plataformas salvaescaleras - Tecnivalles" property="og:title"/>
-<meta content="https://tecnivalles.com/plataformas-salvaescaleras/" property="og:url"/>
+<meta content="https://tecnivalles.com/plataformas-salvaescaleras" property="og:url"/>
 <meta content="Tecnivalles" property="og:site_name"/>
 <meta content="https://www.facebook.com/TecniValles.onlevel" property="article:publisher"/>
 <meta content="2026-08-06T08:12:42+00:00" property="article:modified_time"/>
@@ -902,7 +902,7 @@ div.wp-block-button.negre .wp-block-button__link.wp-element-button{
 <p class="destacat wp-block-paragraph"><strong>Déjanos tus datos y nos pondremos en contacto contigo:</strong></p>
 <div class="wpcf7 no-js" data-wpcf7-id="36" dir="ltr" id="wpcf7-f36-p350-o2" lang="es-ES">
 <div class="screen-reader-response"><p aria-atomic="true" aria-live="polite" role="status"></p> <ul></ul></div>
-<form action="#" aria-label="Formulario de contacto" class="wpcf7-form init" data-status="init" data-tipo="Llamada" data-tv-form="1" method="post">
+<form action="#" aria-label="Formulario de contacto" class="wpcf7-form init" data-cf7-id="36" data-cf7-unit="wpcf7-f36-p350-o2" data-status="init" data-tipo="Llamada" data-tv-form="1" method="post">
 <fieldset class="hidden-fields-container">
 </fieldset>
 
@@ -981,7 +981,7 @@ div.wp-block-button.negre .wp-block-button__link.wp-element-button{
 <p>Deja tu teléfono y uno de nuestros agentes te llamará lo antes posible para resolver tus dudas.</p>
 <div class="wpcf7 no-js" data-wpcf7-id="501" dir="ltr" id="wpcf7-f501-o1" lang="es-ES">
 <div class="screen-reader-response"><p aria-atomic="true" aria-live="polite" role="status"></p> <ul></ul></div>
-<form action="#" aria-label="Formulario de contacto" class="wpcf7-form init" data-status="init" data-tipo="Llamada" data-tv-form="1" method="post">
+<form action="#" aria-label="Formulario de contacto" class="wpcf7-form init" data-cf7-id="501" data-cf7-unit="wpcf7-f501-o1" data-status="init" data-tipo="Llamada" data-tv-form="1" method="post">
 <fieldset class="hidden-fields-container">
 </fieldset>
 
@@ -1118,7 +1118,11 @@ jQuery.uiBackCompat = true;
     var b = f.querySelector('[type=submit]'); if (b) { b.disabled = true; b.dataset.t = b.textContent; b.textContent = 'Enviando…'; }
     tvEnviar({ tipo: f.getAttribute('data-tipo') || 'Llamada', nombre: g('nombre'), telefono: g('telefono'), email: g('email'), poblacion: g('poblacion'),
       notas: [g('notas')].concat(extra).filter(Boolean).join('\n') })
-      .then(function () { f.reset(); aviso(f, /^ca/.test(document.documentElement.lang) ? 'Gràcies! Et trucarem molt aviat per preparar el teu estudi gratuït.' : '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
+      .then(function () {
+        // Medición: el mismo evento que lanzaba Contact Form 7 (para los activadores de Google Tag Manager / Ads que ya existan) y un generate_lead estándar
+        try { var fid = f.getAttribute('data-cf7-id') || ''; f.dispatchEvent(new CustomEvent('wpcf7mailsent', { bubbles: true, detail: { contactFormId: fid, unitTag: f.getAttribute('data-cf7-unit') || '' } }));
+          window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'wpcf7mailsent', formId: fid }, { event: 'generate_lead', form_id: fid, form_tipo: f.getAttribute('data-tipo') || 'Llamada' }); } catch (err) {}
+        f.reset(); aviso(f, /^ca/.test(document.documentElement.lang) ? 'Gràcies! Et trucarem molt aviat per preparar el teu estudi gratuït.' : '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
       .catch(function () { aviso(f, (/^ca/.test(document.documentElement.lang) ? "No s'ha pogut enviar. Truca'ns gratis al " : 'No se ha podido enviar. Llámanos gratis al ') + TEL + '.', true); })
       .then(function () { if (b) { b.disabled = false; b.textContent = b.dataset.t; } });
   });
