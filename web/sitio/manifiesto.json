@@ -1,0 +1,506 @@
+{
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1192310688.jpg": {
+"url": "/files/tvw-3c949609-iStock-1192310688.jpg",
+"sha": "8bb77305641ac72c13a722f0930addc4472ff7fe"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/logotecnivalles-2.png": {
+"url": "/files/tvw-a248e6e5-logotecnivalles-2.png",
+"sha": "5a4c5a5c39b9cb4f8b9cbcb36b3210086894e82f"
+},
+"https://tecnivalles.com/wp-content/plugins/genesis-blocks/dist/style-blocks.build.css?ver=1787274263": {
+"url": "/files/tvw-039fac04-style-blocks.build.css",
+"sha": "c90acc1909395544c97f6327359ab12f55d64725",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-brands-400.woff2": {
+"url": "/files/tvw-b62051ad-fa-brands-400.woff2",
+"sha": "e219af1e3bbc2219359d3d0916e263b279c4abfd"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-brands-400.ttf": {
+"url": "/files/tvw-74d52831-fa-brands-400.ttf",
+"sha": "fa5745d421c0fc90928626be98e9f8cf7580b327"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-regular-400.woff2": {
+"url": "/files/tvw-6e64bf1f-fa-regular-400.woff2",
+"sha": "f7a09bcbd996fd634045d4e79b6504c945730686"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-regular-400.ttf": {
+"url": "/files/tvw-ecf1a732-fa-regular-400.ttf",
+"sha": "9b26d745a1e69b23d71b7ea36d5de1209c997901"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-solid-900.woff2": {
+"url": "/files/tvw-b5386a64-fa-solid-900.woff2",
+"sha": "1979128e8ba1517d85f5e4ee505abf486c51557c"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-solid-900.ttf": {
+"url": "/files/tvw-9f1367d9-fa-solid-900.ttf",
+"sha": "e3339400ef6214cfa077d003daed2bfa659e2956"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-v4compatibility.woff2": {
+"url": "/files/tvw-d31860d7-fa-v4compatibility.woff2",
+"sha": "37ab2a6a0810d5a6c10a355fe1d7af0042bd6a2a"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/webfonts/fa-v4compatibility.ttf": {
+"url": "/files/tvw-00725d7c-fa-v4compatibility.ttf",
+"sha": "3fc15c8154f8bd2d7bd1dfe55ae5ab1c33e5e40f"
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/fontawesome/css/all.min.css?ver=5.15.4": {
+"url": "/files/tvw-0ca80fef-all.min.css",
+"sha": "6c076e9f5edff65bba0df34e00f213628da0d319",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/menu-icons/css/extra.min.css?ver=0.13.25": {
+"url": "/files/tvw-a79c5f84-extra.min.css",
+"sha": "1f3db901d6f8746008838a7e5f2be30feeaeef83",
+"css": true
+},
+"https://tecnivalles.com/wp-content/themes/genesis-sample/style.css?ver=3.4.2": {
+"url": "/files/tvw-7c06dcc2-style.css",
+"sha": "01106a670fb4f07334004a562c464a78a989969a",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/css/dist/block-library/common.min.css": {
+"url": "/files/tvw-7b5b32b3-common.min.css",
+"sha": "ceb2e036f4513f93676dc470d139d51287cebbe3",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/button/style.min.css": {
+"url": "/files/tvw-edab5472-style.min.css",
+"sha": "98d5b27971b1caab2ebd47ceaf7c1019f4abb366",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/cover/style.min.css": {
+"url": "/files/tvw-c61c10dd-style.min.css",
+"sha": "822c628ab6a7a86ee1d3266c38a048224ca0f61c",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/heading/style.min.css": {
+"url": "/files/tvw-3c843c45-style.min.css",
+"sha": "dfe54cc18295b2eb476d98781962913354bd2aa1",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/paragraph/style.min.css": {
+"url": "/files/tvw-a3d15049-style.min.css",
+"sha": "9921ed1529cbb7f2427b64cc397e09cdae3cccb9",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/buttons/style.min.css": {
+"url": "/files/tvw-ab3180c8-style.min.css",
+"sha": "0e9ad9e173453d4c150951fd40af4fe018bf56d1",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/spacer/style.min.css": {
+"url": "/files/tvw-2de075f8-style.min.css",
+"sha": "092f3c74359839bf001d4a3446a495394d27fe83",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/css/classic-themes.min.css": {
+"url": "/files/tvw-5aa4763f-classic-themes.min.css",
+"sha": "feeece6f0b3e0bcf090547c475329a2772f6b26b",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/font-awesome/v6.4.0/css/svg-with-js.css": {
+"url": "/files/tvw-71984998-svg-with-js.css",
+"sha": "cad15d54d7095941278d4639208f2c1437d9bca5",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.3": {
+"url": "/files/tvw-834af5fe-styles.css",
+"sha": "eaf8b11fca61a345441c19fa363a46ce1e2dfdd9",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/menu-item/style.min.css?ver=510000": {
+"url": "/files/tvw-73a0bfd3-style.min.css",
+"sha": "9cd33cbc4d0513d09784605e404db6c166fb0d81",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/css/slick.min.css?ver=2.20.5": {
+"url": "/files/tvw-437dbddd-slick.min.css",
+"sha": "98ebed5e80775ff2b42293c989fd97007fbe6b4c",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/uag-plugin/assets/0/uag-css-7.css?ver=1798448134": {
+"url": "/files/tvw-f2e2dddb-uag-css-7.css",
+"sha": "b65a147d3787197c383bc07e4c281018e65500cc",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/fonts/dashicons.eot?99ac726223c749443b642ce33df8b800": {
+"url": "/files/tvw-534cd53c-dashicons.eot",
+"sha": "f90206d72a97c26bb9618d7d7e0d10ddfd652291"
+},
+"https://tecnivalles.com/wp-includes/fonts/dashicons.ttf?99ac726223c749443b642ce33df8b800": {
+"url": "/files/tvw-8e01ab29-dashicons.ttf",
+"sha": "540fe646c1727587dc8f9c94b676b5e4a2fceea7"
+},
+"https://tecnivalles.com/wp-includes/css/dashicons.min.css?ver=7.1.3": {
+"url": "/files/tvw-807da729-dashicons.min.css",
+"sha": "482d891c83d78928b7bc7138282c32462e39bcf9",
+"css": true
+},
+"https://tecnivalles.com/wp-content/themes/genesis-sample/lib/gutenberg/front-end.css?ver=3.4.2": {
+"url": "/files/tvw-9b35fa83-front-end.css",
+"sha": "2f01a59f87b8d1501fd7bc0adb7a9fc69661cbaf",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-contact-form-7/assets/css/uacf7-frontend.css?ver=3.5.55": {
+"url": "/files/tvw-2716d46b-uacf7-frontend.css",
+"sha": "7281d891d2d1e684c52e927af711eb7c07529f8b",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-contact-form-7/assets/css/form-style.css?ver=3.5.55": {
+"url": "/files/tvw-49d966a0-form-style.css",
+"sha": "5052b4c57e3780dbfda9c019b9b629a9e2ede429",
+"css": true
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-contact-form-7/addons/column/grid/columns.css?ver=3.5.55": {
+"url": "/files/tvw-05eb16e8-columns.css",
+"sha": "7686b60dd68f31d799ac071f2a4d6d451467e72f",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/pum/pum-site-styles.css?generated=1786005229&amp;ver=1.25.0": {
+"url": "/files/tvw-5dc0fc85-pum-site-styles.css",
+"sha": "e329d7c7d2f0b10d9e2319cb2f8ff80ef30c6022",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1": {
+"url": "/files/tvw-a054bb9c-jquery.min.js",
+"sha": "79cd3587d565afe290076a8d36c31c305a573d18"
+},
+"https://tecnivalles.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1": {
+"url": "/files/tvw-970e6686-jquery-migrate.min.js",
+"sha": "3ad0c10e501ac2a9bfa18f9cd7e700219b378738"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/cropped-logotecnivalles-2-simbol-32x32.png": {
+"url": "/files/tvw-f28e2b4f-cropped-logotecnivalles-2-simbol-32x32.png",
+"sha": "e1ed25e3b654e68d388c1b14b9081b87106e41cb"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/cropped-logotecnivalles-2-simbol-192x192.png": {
+"url": "/files/tvw-18392de5-cropped-logotecnivalles-2-simbol-192x192.png",
+"sha": "8ef9809273f670c03f0b57a6ec4ef663749475f5"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/cropped-logotecnivalles-2-simbol-180x180.png": {
+"url": "/files/tvw-d8d35c34-cropped-logotecnivalles-2-simbol-180x180.png",
+"sha": "ff6d1a77e0c03c2d70c84ebef9647f22a7707287"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/cropped-logotecnivalles-2-simbol-270x270.png": {
+"url": "/files/tvw-8ca0ac8e-cropped-logotecnivalles-2-simbol-270x270.png",
+"sha": "11c70ebe500fedcca4773a1ce2b16a8ab8df3c33"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/logotecnivalles-2-300x93.png": {
+"url": "/files/tvw-bc26d675-logotecnivalles-2-300x93.png",
+"sha": "a00396b936694539f6d0fbd1aea0bc2f26e0a6ba"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1192310688-300x191.jpg": {
+"url": "/files/tvw-d6abfe94-iStock-1192310688-300x191.jpg",
+"sha": "316d00a6a4b621a597f92a66c3a0c297b71d42b2"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1192310688-1024x653.jpg": {
+"url": "/files/tvw-51af24c8-iStock-1192310688-1024x653.jpg",
+"sha": "743f1bf2190b7f7b4c31171ec010425b5d8c5a2b"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1192310688-768x490.jpg": {
+"url": "/files/tvw-af6cc9f5-iStock-1192310688-768x490.jpg",
+"sha": "580cd241a9d90a8d329664a22169604c6234a349"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1192310688-1536x980.jpg": {
+"url": "/files/tvw-f0545b20-iStock-1192310688-1536x980.jpg",
+"sha": "8008883dd14a0851fbdf1702e20fb7b48a67d889"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares.jpg": {
+"url": "/files/tvw-1ab77170-ascensores-unifamiliares.jpg",
+"sha": "f939e2000b95645135a95a8dd98bd6873bf828fc"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares-300x300.jpg": {
+"url": "/files/tvw-ae543569-ascensores-unifamiliares-300x300.jpg",
+"sha": "b2987baf6adb02b78b3522632c868701ee6fc6a0"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares-150x150.jpg": {
+"url": "/files/tvw-6d83579d-ascensores-unifamiliares-150x150.jpg",
+"sha": "eadef1cbc7ef0c2f529f62d78d1f9b5f53292d69"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares-768x768.jpg": {
+"url": "/files/tvw-299c63d8-ascensores-unifamiliares-768x768.jpg",
+"sha": "fb3ed796d2f6be8063bd5457c6e1c4ebb56b8ea2"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares-75x75.jpg": {
+"url": "/files/tvw-f4fcab6d-ascensores-unifamiliares-75x75.jpg",
+"sha": "844574378dc58641fd10734d3fc7f6f226d64183"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/ascensores-unifamiliares-600x600.jpg": {
+"url": "/files/tvw-b1abf3af-ascensores-unifamiliares-600x600.jpg",
+"sha": "eb61a91d22c4322bb2efcbca75cfc3dcb587882b"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales.jpg": {
+"url": "/files/tvw-d3677564-Elevadores-verticales.jpg",
+"sha": "c7529c8485667e9ed936f8629ff6102c2bd1af29"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales-300x300.jpg": {
+"url": "/files/tvw-0f213e47-Elevadores-verticales-300x300.jpg",
+"sha": "a1ddfafbf72361c6b394c7c934724da71d992750"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales-150x150.jpg": {
+"url": "/files/tvw-1d766691-Elevadores-verticales-150x150.jpg",
+"sha": "160e23376e23bd5f8d292b6be7a1cdf627054518"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales-768x768.jpg": {
+"url": "/files/tvw-b5999c3f-Elevadores-verticales-768x768.jpg",
+"sha": "f1db3afb8056c683fb60fc28a0e638f5b6b8a5e4"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales-75x75.jpg": {
+"url": "/files/tvw-fb20cb50-Elevadores-verticales-75x75.jpg",
+"sha": "057f06c002e07c7653479dd54266a2f1504721ce"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/Elevadores-verticales-600x600.jpg": {
+"url": "/files/tvw-534ad86b-Elevadores-verticales-600x600.jpg",
+"sha": "697c3451b56385e48d02cc69c7df9fccbdffc638"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/sillas-salvaescaleras.jpg": {
+"url": "/files/tvw-38e9d8ea-sillas-salvaescaleras.jpg",
+"sha": "8506c338dba6ef3d3d7cc7a9ec09626fd189f69a"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/sillas-salvaescaleras-300x300.jpg": {
+"url": "/files/tvw-6bcb09a2-sillas-salvaescaleras-300x300.jpg",
+"sha": "3e20483baaa9374d73eb784ba5b8d2dd67d3ae35"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/sillas-salvaescaleras-150x150.jpg": {
+"url": "/files/tvw-0d9b0623-sillas-salvaescaleras-150x150.jpg",
+"sha": "7af862c4cb9427374d13b6314562ad179d441ed1"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/sillas-salvaescaleras-75x75.jpg": {
+"url": "/files/tvw-e4f059e7-sillas-salvaescaleras-75x75.jpg",
+"sha": "e83fb8c54b182dc67bb1b14405dac7c6ba134bf4"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/sillas-salvaescaleras-600x600.jpg": {
+"url": "/files/tvw-7bbd79fe-sillas-salvaescaleras-600x600.jpg",
+"sha": "cf1f2e97357d231c589e2ec5c4c939a39f0390eb"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras.jpg": {
+"url": "/files/tvw-6dde14a0-plataformas-salvaescaleras.jpg",
+"sha": "671bc4a42d6c468b84a08446662af9ec3f046336"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras-300x300.jpg": {
+"url": "/files/tvw-9462dc64-plataformas-salvaescaleras-300x300.jpg",
+"sha": "4cf2fe504edcbdd26385a7b397e63dc811ec55d2"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras-150x150.jpg": {
+"url": "/files/tvw-90eb7bb5-plataformas-salvaescaleras-150x150.jpg",
+"sha": "c9e94e8f2dde32525afb7e752f69edb272461d09"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras-768x768.jpg": {
+"url": "/files/tvw-6480a193-plataformas-salvaescaleras-768x768.jpg",
+"sha": "487f18da4e441d8a8177da5479a1cf50f28b7800"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras-75x75.jpg": {
+"url": "/files/tvw-b9f7afb4-plataformas-salvaescaleras-75x75.jpg",
+"sha": "e80d11f680f6e8b0aa1203369eb553ad1e6412ad"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/plataformas-salvaescaleras-600x600.jpg": {
+"url": "/files/tvw-2f06661c-plataformas-salvaescaleras-600x600.jpg",
+"sha": "b781ce95bbe4fd4cb8482eaae6ca15d7f838d903"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas.jpg": {
+"url": "/files/tvw-c36f19ae-montacargas.jpg",
+"sha": "a5161859ddc566ad8dfcc8515e4fede6affddb0b"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas-300x300.jpg": {
+"url": "/files/tvw-2c06af70-montacargas-300x300.jpg",
+"sha": "6c17b707ac0ae112cf46e713366abc78845a4965"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas-150x150.jpg": {
+"url": "/files/tvw-a5476f1b-montacargas-150x150.jpg",
+"sha": "3f2fd9b8e0a6e69c888c196bd6616fb7e2c5ca0a"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas-768x768.jpg": {
+"url": "/files/tvw-1687fe93-montacargas-768x768.jpg",
+"sha": "5defe907171f00487cada96583ee14cfe0fbed05"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas-75x75.jpg": {
+"url": "/files/tvw-c72b2cc6-montacargas-75x75.jpg",
+"sha": "11d324f13568d46c50c6022d4d9ecc5b7f2fcb31"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/montacargas-600x600.jpg": {
+"url": "/files/tvw-bbe23d81-montacargas-600x600.jpg",
+"sha": "e351bd86d53f208dfdeb8dcebeb179b7ab80b0c9"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1169521050.jpg": {
+"url": "/files/tvw-cb8c3e3d-iStock-1169521050.jpg",
+"sha": "ecec1672b69296f093a33b56e81d9d96a71b4ee5"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1169521050-300x132.jpg": {
+"url": "/files/tvw-95676705-iStock-1169521050-300x132.jpg",
+"sha": "b93f73601ec11bb429748e72d881bb7b64bc3ed6"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1169521050-1024x450.jpg": {
+"url": "/files/tvw-47e8ee2c-iStock-1169521050-1024x450.jpg",
+"sha": "9cd3a1989681d5181f2da0c7966e50cfd609ed3d"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1169521050-768x337.jpg": {
+"url": "/files/tvw-a340b1b3-iStock-1169521050-768x337.jpg",
+"sha": "704809eec36cc116fdf9bf8546e92b190fbc37f6"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/07/iStock-1169521050-1536x674.jpg": {
+"url": "/files/tvw-ee34438b-iStock-1169521050-1536x674.jpg",
+"sha": "56035d38c792d4dc9d240d833bc7f7af5c63f3f1"
+},
+"https://tecnivalles.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255": {
+"url": "/files/tvw-c5e70f0b-hooks.min.js",
+"sha": "72c9da62a624a99da82f8b53ecd2ba8d8e1bca88"
+},
+"https://tecnivalles.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216": {
+"url": "/files/tvw-3afc22cb-i18n.min.js",
+"sha": "003146f39636a30ac250b0f043d61bcc01117b17"
+},
+"https://tecnivalles.com/wp-content/plugins/page-scroll-to-id/js/page-scroll-to-id.min.js?ver=1.7.9": {
+"url": "/files/tvw-006c9b71-page-scroll-to-id.min.js",
+"sha": "589d0bd2ea7ee7e2a5b0968a3bae300fc345423d"
+},
+"https://tecnivalles.com/wp-content/plugins/genesis-blocks/dist/assets/js/dismiss.js?ver=1787274263": {
+"url": "/files/tvw-9dfa7c0c-dismiss.js",
+"sha": "8fb3c325a327c5bea03a05547453ee95d1f7619e"
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/testimonial.min.js?ver=2.20.5": {
+"url": "/files/tvw-cf0a8e52-testimonial.min.js",
+"sha": "80a228e8a23342a25a277142bf7f262a4b693804"
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/imagesloaded.min.js?ver=2.20.5": {
+"url": "/files/tvw-f2cda02d-imagesloaded.min.js",
+"sha": "a560113bae3e44dd7b24dc196bb633269a248da9"
+},
+"https://tecnivalles.com/wp-content/plugins/ultimate-addons-for-gutenberg/assets/js/slick.min.js?ver=2.20.5": {
+"url": "/files/tvw-de1a7268-slick.min.js",
+"sha": "fb1c1657fbefce2362f82265ae7a5d0da2e53d55"
+},
+"https://tecnivalles.com/wp-content/uploads/uag-plugin/assets/0/uag-js-7.js?ver=1798448134": {
+"url": "/files/tvw-7be17161-uag-js-7.js",
+"sha": "504f7d87a2dca967a626d4c20d7a8b8842b5fe0c"
+},
+"https://tecnivalles.com/wp-includes/js/hoverIntent.min.js?ver=1.10.2": {
+"url": "/files/tvw-e9cf0d14-hoverIntent.min.js",
+"sha": "76099689ccaee466d4608da621c403b368dcae03"
+},
+"https://tecnivalles.com/wp-content/themes/genesis/lib/js/menu/superfish.min.js?ver=1.7.10": {
+"url": "/files/tvw-1d28d7c8-superfish.min.js",
+"sha": "7266b5e6ef8e7fc633511d669af04220f1569fbb"
+},
+"https://tecnivalles.com/wp-content/themes/genesis/lib/js/menu/superfish.args.min.js?ver=3.6.2": {
+"url": "/files/tvw-4237ee68-superfish.args.min.js",
+"sha": "ab0f54e657f732607577851d62bee8858ed60341"
+},
+"https://tecnivalles.com/wp-content/themes/genesis/lib/js/skip-links.min.js?ver=3.6.2": {
+"url": "/files/tvw-e35aad31-skip-links.min.js",
+"sha": "06fffb9183f11b49154dd145c3c02d577ac45a77"
+},
+"https://tecnivalles.com/wp-content/plugins/creame-whatsapp-me/public/js/joinchat.min.js?ver=6.4.2": {
+"url": "/files/tvw-b302ea83-joinchat.min.js",
+"sha": "fcb335edd475d42d4370c6044f3d8c9218027053"
+},
+"https://tecnivalles.com/wp-content/themes/genesis/lib/js/menu/responsive-menus.min.js?ver=1.1.3": {
+"url": "/files/tvw-442bbe25-responsive-menus.min.js",
+"sha": "081ce86389d44420483e9356dacdf552048797af"
+},
+"https://tecnivalles.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2": {
+"url": "/files/tvw-87e3ef0a-core.min.js",
+"sha": "1d142a621d684714fd78aa415b1d13adca03fd13"
+},
+"https://tecnivalles.com/wp-includes/js/wp-emoji-release.min.js?ver=7.1.3": {
+"url": "/files/tvw-799c1d60-wp-emoji-release.min.js",
+"sha": "c90b1ed149a278c322a63f3a79443ccce5592382"
+},
+"https://tecnivalles.com/wp-content/plugins/creame-whatsapp-me/public/css/joinchat-btn.min.css?ver=6.4.2": {
+"url": "/files/tvw-f5ca4ed2-joinchat-btn.min.css",
+"sha": "258f9eb05f4e2c75e3498c266d2395bb4c7ebb11",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/gen2-home-ascensor-para-casas-particulares-copia-1.jpg": {
+"url": "/files/tvw-95cfda9b-gen2-home-ascensor-para-casas-particulares-copia-1.jpg",
+"sha": "9ce5846d92730340d5977261baf4c191293b09bd"
+},
+"https://tecnivalles.com/wp-includes/blocks/image/style.min.css": {
+"url": "/files/tvw-9bf93a71-style.min.css",
+"sha": "afc5ae43a286ec0584de86bfacf19fa64e3bf070",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/uag-plugin/assets/0/uag-css-33.css?ver=1798448134": {
+"url": "/files/tvw-f2495d5b-uag-css-33.css",
+"sha": "b3ecd44a663469a4cccac28d9e2131e0fe77ddaa",
+"css": true
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/gen2-home-ascensor-para-casas-particulares-copia-1-300x167.jpg": {
+"url": "/files/tvw-20528b0c-n2-home-ascensor-para-casas-particulares-copia-1-300x167.jpg",
+"sha": "cc22566956f20b6e65371833f50431a3acd8552b"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/gen2-home-ascensor-para-casas-particulares-copia-1-1024x570.jpg": {
+"url": "/files/tvw-05274130-2-home-ascensor-para-casas-particulares-copia-1-1024x570.jpg",
+"sha": "ae8a4946042b1c7161386556fd58cbb40065c24d"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/gen2-home-ascensor-para-casas-particulares-copia-1-768x428.jpg": {
+"url": "/files/tvw-2e2949e7-n2-home-ascensor-para-casas-particulares-copia-1-768x428.jpg",
+"sha": "145f7192f5581f3ddfc761ed17cdecd6cd8fb0ac"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C25-S.jpg": {
+"url": "/files/tvw-0e065a3e-C25-S.jpg",
+"sha": "96a37b55c01afbaf589cf5e793f9989b97aea32e"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C25-S-176x300.jpg": {
+"url": "/files/tvw-95c1b623-C25-S-176x300.jpg",
+"sha": "c853f775c8ba8a493c9fe0d4359505ca2af5f182"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C25-I.jpg": {
+"url": "/files/tvw-466cf932-C25-I.jpg",
+"sha": "f4b1c16f835b890b9aae0852007fdeb2d0d2e8c2"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C25-I-176x300.jpg": {
+"url": "/files/tvw-e296c996-C25-I-176x300.jpg",
+"sha": "78c40d607c0b0c067cc18e336f99504f586a13b9"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C50-M.jpg": {
+"url": "/files/tvw-652734ba-C50-M.jpg",
+"sha": "c47dfde5efeded68a111fa59d77954078175ca3f"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C50-M-176x300.jpg": {
+"url": "/files/tvw-7c2d1a39-C50-M-176x300.jpg",
+"sha": "2f2714bb6dca063e9f5e070dadfa3c08e2b6bebd"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C50-P.jpg": {
+"url": "/files/tvw-d593d50a-C50-P.jpg",
+"sha": "d8c00ecc12693ae96f85f58b9b5d2342d5c4b225"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/C50-P-175x300.jpg": {
+"url": "/files/tvw-4cbb5853-C50-P-175x300.jpg",
+"sha": "3ce0334e06e1d32d949b47b08e0678de09b3a35b"
+},
+"https://tecnivalles.com/wp-content/uploads/2025/07/Tecnivalles-TV-300-301_v2.pdf": {
+"url": "/files/tvw-d3357879-Tecnivalles-TV-300-301_v2.pdf",
+"sha": "888eab60caae895a38a85d0178cccb4de9f1bdb9"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/fikri-rasyid-FnKKF2bATEE-unsplash.jpg": {
+"url": "/files/tvw-846ec9a2-fikri-rasyid-FnKKF2bATEE-unsplash.jpg",
+"sha": "bdf27ea04b65745d1a43844db1d2ff648148663f"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/fikri-rasyid-FnKKF2bATEE-unsplash-300x169.jpg": {
+"url": "/files/tvw-da86a45e-fikri-rasyid-FnKKF2bATEE-unsplash-300x169.jpg",
+"sha": "fe68a5408777c284eb0e895a55b3f7e1f147d56c"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/fikri-rasyid-FnKKF2bATEE-unsplash-1024x576.jpg": {
+"url": "/files/tvw-b53fed45-fikri-rasyid-FnKKF2bATEE-unsplash-1024x576.jpg",
+"sha": "83875af63499d2be0febe8a8123b82cc7dd86c13"
+},
+"https://tecnivalles.com/wp-content/uploads/2023/06/fikri-rasyid-FnKKF2bATEE-unsplash-768x432.jpg": {
+"url": "/files/tvw-56bfae6f-fikri-rasyid-FnKKF2bATEE-unsplash-768x432.jpg",
+"sha": "372c1a9a8002b219ab8bc1ad42e73b1cb9c04548"
+},
+"https://tecnivalles.com/wp-content/uploads/uag-plugin/assets/0/uag-js-33.js?ver=1798448134": {
+"url": "/files/tvw-44964c25-uag-js-33.js",
+"sha": "197b2bce939c2a5413e8bb8df91f076c578d0eef"
+},
+"https://tecnivalles.com/wp-includes/blocks/paragraph/style.min.css?ver=7.1.3": {
+"url": "/files/tvw-a3d15049-style.min.css",
+"sha": "9921ed1529cbb7f2427b64cc397e09cdae3cccb9",
+"css": true
+},
+"https://tecnivalles.com/wp-includes/blocks/heading/style.min.css?ver=7.1.3": {
+"url": "/files/tvw-3c843c45-style.min.css",
+"sha": "dfe54cc18295b2eb476d98781962913354bd2aa1",
+"css": true
+}
+}
