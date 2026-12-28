@@ -1097,8 +1097,8 @@ jQuery.uiBackCompat = true;
     var b = f.querySelector('[type=submit]'); if (b) { b.disabled = true; b.dataset.t = b.textContent; b.textContent = 'Enviando…'; }
     tvEnviar({ tipo: f.getAttribute('data-tipo') || 'Llamada', nombre: g('nombre'), telefono: g('telefono'), email: g('email'), poblacion: g('poblacion'),
       notas: [g('notas')].concat(extra).filter(Boolean).join('\n') })
-      .then(function () { f.reset(); aviso(f, '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
-      .catch(function () { aviso(f, 'No se ha podido enviar. Llámanos gratis al ' + TEL + '.', true); })
+      .then(function () { f.reset(); aviso(f, /^ca/.test(document.documentElement.lang) ? 'Gràcies! Et trucarem molt aviat per preparar el teu estudi gratuït.' : '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
+      .catch(function () { aviso(f, (/^ca/.test(document.documentElement.lang) ? "No s'ha pogut enviar. Truca'ns gratis al " : 'No se ha podido enviar. Llámanos gratis al ') + TEL + '.', true); })
       .then(function () { if (b) { b.disabled = false; b.textContent = b.dataset.t; } });
   });
   function aviso(f, t, mal) { var o = f.querySelector('.tv-msg'); if (!o) { o = document.createElement('p'); o.className = 'tv-msg'; f.appendChild(o); } o.textContent = t; o.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;font-weight:600;' + (mal ? 'background:#fde8e8;color:#8a1118' : 'background:#e6f6ec;color:#14532d'); }

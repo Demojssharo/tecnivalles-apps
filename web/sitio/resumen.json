@@ -4,127 +4,127 @@
   {
    "ruta": "/home",
    "titulo": "Inicio - Tecnivalles",
-   "bytes": 124669,
+   "bytes": 124877,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ascensores-domesticos",
    "titulo": "Ascensores domésticos - Tecnivalles",
-   "bytes": 129425,
+   "bytes": 129633,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/aviso-legal-y-condiciones-de-uso-del-portal",
    "titulo": "Aviso legal y condiciones de uso del portal - Tecnivalles",
-   "bytes": 92707,
+   "bytes": 92915,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca",
    "titulo": "Inici - Tecnivalles",
-   "bytes": 124714,
+   "bytes": 124922,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/ascensors-domestics",
    "titulo": "Ascensors domèstics - Tecnivalles",
-   "bytes": 129477,
+   "bytes": 129685,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/cadires-salvaescales",
    "titulo": "Cadires salvaescales - Tecnivalles",
-   "bytes": 128885,
+   "bytes": 129093,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/contacte",
    "titulo": "Contacte - Tecnivalles",
-   "bytes": 87950,
+   "bytes": 88158,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/elevadors-verticals",
    "titulo": "Elevadors verticals - Tecnivalles",
-   "bytes": 131444,
+   "bytes": 131652,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/els-nostres-productes",
    "titulo": "Els nostres productes - Tecnivalles",
-   "bytes": 118739,
+   "bytes": 118947,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/muntacarregues",
    "titulo": "Muntacàrregues - Tecnivalles",
-   "bytes": 129938,
+   "bytes": 130146,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/nosaltres",
    "titulo": "Nosaltres - Tecnivalles",
-   "bytes": 102373,
+   "bytes": 102581,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/ca/plataformes-salvaescales",
    "titulo": "Plataformes salvaescales - Tecnivalles",
-   "bytes": 128654,
+   "bytes": 128862,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/contacto",
    "titulo": "Contacto - Tecnivalles",
-   "bytes": 87830,
+   "bytes": 88038,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/elevadores-verticales",
    "titulo": "Elevadores verticales - Tecnivalles",
-   "bytes": 131420,
+   "bytes": 131628,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/montacargas",
    "titulo": "Montacargas - Tecnivalles",
-   "bytes": 129767,
+   "bytes": 129975,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/nosotros",
    "titulo": "Nosotros - Tecnivalles",
-   "bytes": 102267,
+   "bytes": 102475,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/nuestros-productos",
    "titulo": "Nuestros productos - Tecnivalles",
-   "bytes": 118565,
+   "bytes": 118773,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/plataformas-salvaescaleras",
    "titulo": "Plataformas salvaescaleras - Tecnivalles",
-   "bytes": 128615,
+   "bytes": 128823,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/politica-de-cookies",
    "titulo": "Política de cookies - Tecnivalles",
-   "bytes": 82433,
+   "bytes": 82641,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/politica-de-privacidad",
    "titulo": "Política de privacidad - Tecnivalles",
-   "bytes": 85402,
+   "bytes": 85610,
    "dependencias_wordpress": 0
   },
   {
    "ruta": "/sillas-salvaescaleras",
    "titulo": "Sillas salvaescaleras - Tecnivalles",
-   "bytes": 128878,
+   "bytes": 129086,
    "dependencias_wordpress": 0
   }
  ],
