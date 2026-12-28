@@ -1,0 +1,33 @@
+# Copia autosuficiente de tecnivalles.com en ERPNext: páginas, CSS, JS, imágenes y fuentes alojados en el ERP.
+# Antes del lanzamiento: lanzada=0 (oculta a Google, sin estadísticas). El día del lanzamiento: lanzada=1.
+name: Copiar la web a ERPNext
+on:
+  workflow_dispatch:
+    inputs:
+      lanzada:
+        description: "1 = día del lanzamiento (indexable, con Analytics y aviso de cookies). 0 = vista previa oculta"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: espejo-web
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    env:
+      ERPNEXT_URL: ${{ secrets.ERPNEXT_URL }}
+      ERPNEXT_API_KEY: ${{ secrets.ERPNEXT_API_KEY }}
+      ERPNEXT_API_SECRET: ${{ secrets.ERPNEXT_API_SECRET }}
+      LANZADA: ${{ inputs.lanzada }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: python sync/web_espejo.py
+      - name: Guardar el manifiesto
+        if: always()
+        run: |
+          git config user.name "copia-web"; git config user.email "copia-web@users.noreply.github.com"
+          git add web/sitio && git commit -qm "Copia de la web en ERPNext" && (git pull -q --rebase && git push -q) || echo "sin cambios"
