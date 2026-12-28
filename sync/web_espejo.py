@@ -63,6 +63,9 @@ def ruta_de(path):
     return r or "home"
 
 
+ALIAS = {}  # rutas que en WordPress redirigen a otra
+
+
 def recorrer():
     pendientes, vistas, paginas = list(INICIO), set(), {}
     while pendientes and len(paginas) < MAX_PAGINAS:
@@ -74,6 +77,12 @@ def recorrer():
         if r.status_code != 200 or "text/html" not in r.headers.get("content-type", ""):
             print(f"  · {path}: {r.status_code}")
             continue
+        final = limpia_path(urlparse(r.url).path)
+        if final != path:  # redirección de WordPress: el enlace viejo lleva a la página buena
+            ALIAS[path] = final; vistas.add(final)
+            if final in paginas:
+                continue
+            path = final
         paginas[path] = r.text
         for a in BeautifulSoup(r.text, "html.parser").find_all("a", href=True):
             u = urljoin(ORIGEN + path, a["href"].split("#")[0])
@@ -182,7 +191,7 @@ def limpiar(html, path, rutas):
         u = urljoin(ORIGEN + path, a["href"])
         p = urlparse(u)
         if p.netloc in (HOST, "www." + HOST) and not ASSET.match(p.path):
-            dest = limpia_path(p.path)
+            dest = ALIAS.get(limpia_path(p.path), limpia_path(p.path))
             if dest == path and p.fragment:
                 a["href"] = "#" + p.fragment
             elif dest in rutas:
@@ -252,7 +261,7 @@ def main():
         final, titulo = limpiar(html, path, rutas)
         ruta = ruta_de(path)
         (salida / (ruta.replace("/", "__") + ".html")).write_text(final, encoding="utf-8")
-        resto = sorted(set(re.findall(r"https?://(?:www\.)?tecnivalles\.com/wp-[^\"'\s)]+", final)))
+        resto = sorted(set(re.findall(r"https?://(?:www\.)?tecnivalles\.com/wp-(?:content|includes)[^\"'\s)]+", final)))
         if not SOLO_DESCARGAR:
             publicar(ruta, titulo, final)
         resumen.append({"ruta": "/" + ruta, "titulo": titulo, "bytes": len(final), "dependencias_wordpress": len(resto)})
