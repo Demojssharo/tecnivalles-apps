@@ -9,6 +9,8 @@ Clientes (cada hora, si están activados en la app):
 Equipo (a las 8, 14 y 16 h):
   comercial  lo pendiente de cada comercial (sus visitas, ofertas y firmas)
   operario   a las 8 h, el montaje que le toca hoy
+  falta_parte a las 18 h, al montador propio con montaje hoy que no ha apuntado horas (y la lista al jefe de proyectos)
+  empresa    los lunes a las 8 h, resumen de ventas, producción, montaje, rentabilidad y caja a dirección y consejo
 
 Todo se configura en la app: Ajustes → Mensajes y avisos (TV Ajustes: plantillas_mensajes, avisos_config).
 En «modo prueba» todos los emails (clientes y empleados) van a email_direccion con el destinatario real en el asunto;
@@ -169,6 +171,70 @@ def html(texto, asunto=""):
   Mensaje automático de la app de operaciones.
 </td></tr>
 </table></div>"""
+
+
+def sumar(xs, campo):
+    return sum(float(x.get(campo) or 0) for x in xs)
+
+
+def resumen_empresa(hoy):
+    """Cifras clave de la empresa para el email semanal de dirección (las mismas fuentes que el Resumen de empresa de la app)."""
+    lun = hoy - timedelta(days=hoy.weekday() + 7); dom = lun + timedelta(days=6)          # semana pasada
+    ini_mes = hoy.replace(day=1) if hoy.day > 7 else (hoy.replace(day=1) - timedelta(days=1)).replace(day=1)  # el lunes 1-7 se cierra el mes anterior
+    fin_mes = (ini_mes.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    ant = lambda d: d.replace(year=d.year - 1)
+    so = lambda a, b: lista("Sales Order", ["name", "net_total"], [["company", "=", EMPRESA], ["docstatus", "=", 1], ["transaction_date", "between", [a.isoformat(), b.isoformat()]]], limite=1000)
+    sem, mes, mes_ant = so(lun, dom), so(ini_mes, min(fin_mes, hoy)), so(ant(ini_mes), ant(min(fin_mes, hoy)))
+    abiertas = lista("Quotation", ["name", "net_total"], [["company", "=", EMPRESA], ["docstatus", "<", 2], ["status", "in", ["Draft", "Open"]]], limite=1000)
+    tareas = lista("Task", ["name", "subject", "project", "type", "status", "exp_start_date", "exp_end_date", "tecnico"],
+                   [["status", "not in", ["Completed", "Cancelled"]], ["exp_start_date", "is", "set"]], limite=2000)
+    fecha = lambda t, k: (t.get(k) or t.get("exp_start_date") or "")[:10]
+    prod = [t for t in tareas if t.get("type") == "Producción" and fecha(t, "exp_start_date") <= hoy.isoformat()]
+    prod_tarde = [t for t in tareas if t.get("type") == "Producción" and fecha(t, "exp_end_date") < hoy.isoformat()]
+    ent = [t for t in tareas if t.get("type") == "Entrega" and hoy.isoformat() <= fecha(t, "exp_start_date") <= (hoy + timedelta(days=7)).isoformat()]
+    mont = [t for t in tareas if t.get("tecnico") and t.get("type") in ("Montaje", None, "") and "ontaje" in (t.get("subject") or "")]
+    mont_hoy = [t for t in mont if fecha(t, "exp_start_date") <= hoy.isoformat() <= fecha(t, "exp_end_date")]
+    mont_sem = [t for t in mont if hoy.isoformat() < fecha(t, "exp_start_date") <= (hoy + timedelta(days=7)).isoformat()]
+    mont_tarde = [t for t in mont if fecha(t, "exp_end_date") < hoy.isoformat()]
+    partes = lista("TV Parte", ["horas", "causa", "montador", "operario"], [["fecha", "between", [lun.isoformat(), dom.isoformat()]]], limite=3000)
+    cuentas = {c["name"]: c for c in lista("Account", ["name", "root_type", "account_type"], [["company", "=", EMPRESA], ["is_group", "=", 0]], limite=3000)}
+    gl = lista("GL Entry", ["account", "debit", "credit"], [["company", "=", EMPRESA], ["is_cancelled", "=", 0], ["posting_date", "between", [ini_mes.isoformat(), min(fin_mes, hoy).isoformat()]]], limite=50000)
+    ing = sum(float(e["credit"]) - float(e["debit"]) for e in gl if cuentas.get(e["account"], {}).get("root_type") == "Income")
+    gas = sum(float(e["debit"]) - float(e["credit"]) for e in gl if cuentas.get(e["account"], {}).get("root_type") == "Expense")
+    caja_c = [n for n, c in cuentas.items() if c.get("account_type") in ("Bank", "Cash")]
+    caja = sum(float(e["debit"]) - float(e["credit"]) for e in lista("GL Entry", ["debit", "credit"], [["company", "=", EMPRESA], ["is_cancelled", "=", 0], ["account", "in", caja_c or ["-"]], ["posting_date", "<=", hoy.isoformat()]], limite=50000))
+    cobrar = lista("Sales Invoice", ["outstanding_amount", "due_date"], [["company", "=", EMPRESA], ["docstatus", "=", 1], ["outstanding_amount", ">", 0.5]], limite=2000)
+    pagar = lista("Purchase Invoice", ["outstanding_amount", "due_date"], [["company", "=", EMPRESA], ["docstatus", "=", 1], ["outstanding_amount", ">", 0.5]], limite=2000)
+    vencido = [x for x in cobrar if (x.get("due_date") or "9") < hoy.isoformat()]
+    delta = lambda a, b: f" ({'+' if a >= b else '−'}{abs(round((a - b) / b * 100))} % vs el año anterior)" if b else ""
+    nmes = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][ini_mes.month - 1]
+    v_mes, v_ant = sumar(mes, "net_total"), sumar(mes_ant, "net_total")
+    lin = [f"Semana del {fmt(lun)} al {fmt(dom)} · mes de {nmes}{' (cerrado)' if fin_mes < hoy else ' hasta hoy'}", "",
+           "VENTAS",
+           f"• Pedidos firmados la semana pasada: {len(sem)} · {eur(sumar(sem, 'net_total'))} sin IVA",
+           f"• En {nmes}: {len(mes)} · {eur(v_mes)}{delta(v_mes, v_ant)}",
+           f"• Ofertas pendientes de firma: {len(abiertas)} · {eur(sumar(abiertas, 'net_total'))}", "",
+           "PRODUCCIÓN Y ENTREGAS",
+           f"• Obras en fabricación: {len(prod)}" + (f" · incidencia: {len(prod_tarde)} con retraso" if prod_tarde else " · ninguna con retraso"),
+           f"• Entregas en los próximos 7 días: {len(ent)}", "",
+           "MONTAJE",
+           f"• En curso hoy: {len(mont_hoy)} · empiezan esta semana: {len(mont_sem)}" + (f" · incidencia: {len(mont_tarde)} pasados de fecha sin acabar" if mont_tarde else ""),
+           f"• Horas apuntadas la semana pasada: {sumar(partes, 'horas'):g} h en {len(partes)} partes" + (f" · incidencia: {sum(1 for x in partes if x.get('causa'))} partes con incidencia" if any(x.get('causa') for x in partes) else ""), "",
+           f"RENTABILIDAD ({nmes}, contabilidad)",
+           f"• Ingresos: {eur(ing)} · Gastos: {eur(gas)}",
+           f"• Resultado: {eur(ing - gas)}" + (f" ({round((ing - gas) / ing * 100, 1)} % sobre ingresos)" if ing else ""), "",
+           "CAJA",
+           f"• Bancos y caja hoy: {eur(caja)}",
+           f"• Por cobrar: {eur(sumar(cobrar, 'outstanding_amount'))}" + (f" · incidencia: {eur(sumar(vencido, 'outstanding_amount'))} vencido" if vencido else ""),
+           f"• Por pagar a proveedores: {eur(sumar(pagar, 'outstanding_amount'))}", "",
+           f"Ver el resumen completo: {APP}#empresa"]
+    return f"Resumen de la empresa · semana del {fmt(lun)}", "\n".join(lin)
+
+
+def enviar_resumen_empresa(hoy, enviar, para):
+    asunto, cuerpo = resumen_empresa(hoy)
+    for u in para:
+        enviar(u, asunto, cuerpo)
 
 
 def main():
@@ -366,6 +432,43 @@ def main():
                           "\n\nPor obra y fase:\n" + "\n".join(horas_por_fase(ayer)) + f"\n\nVer previsto frente a real: {APP}#control")
                 for u in resp:
                     enviar(f"horas:{u}:{hoy.isoformat()}", u, f"Horas de ayer por obra · {fmt(hoy - timedelta(days=1))}", cuerpo, cliente=False)
+
+    # ---------------- recordatorio del parte (18 h): al montador propio que tenía montaje hoy y no lo ha apuntado
+    if cfg.get("internos_activo") and hora == int(cfg.get("hora_recordatorio_parte", 18)) and hoy.weekday() < 5:
+        monts = lista("TV Montador", ["name", "nombre", "email", "usuario", "activo", "tipo", "token"], [["activo", "=", 1]])
+        tareas = lista("Task", ["name", "subject", "project", "tecnico"],
+                       [["exp_start_date", "<=", hoy.isoformat()], ["exp_end_date", ">=", hoy.isoformat()], ["status", "not in", ["Completed", "Cancelled"]], ["tecnico", "is", "set"]], limite=500)
+        hechos = {(x.get("montador") or x.get("operario")) for x in lista("TV Parte", ["montador", "operario"], [["fecha", "=", hoy.isoformat()]], limite=1000)}
+        faltan = []
+        for m in monts:
+            ts = [t for t in tareas if t["tecnico"] == m["nombre"]]
+            if not ts or m["nombre"] in hechos or m.get("tipo") == "Externo":
+                continue
+            faltan.append(m["nombre"])
+            para = m.get("email") or m.get("usuario")
+            enlace = f"{URL}/parte/{m['token']}" if m.get("token") else f"{APP}#mismontajes"
+            obras = []
+            for t in ts:
+                p = leer("Project", t["project"]) if t.get("project") else {}
+                obras.append(f"• {p.get('customer') or p.get('project_name') or t.get('project')} · {t['subject'].replace('Montaje · ', '')}")
+            if para:
+                enviar(f"falta_parte:{m['name']}:{hoy.isoformat()}", para, f"Te falta el parte de hoy · {fmt(hoy)}",
+                       f"Hola, {m['nombre']}.\n\nHoy tenías:\n\n" + "\n".join(obras) +
+                       "\n\nAún no has apuntado las horas. Si ha sido un día normal es un solo toque («✓ Hoy 8 h, todo normal»); si ha habido algo, cuéntalo en «Otras horas o incidencia»." +
+                       f"\n\nApuntar el parte: {enlace}", cliente=False)
+        if faltan:
+            resp = [u for u, ts in jsn(aj.get("usuarios_tipo"), {}).items() if set(ts) & {"proyectos"}] or [dir_email]
+            for u in resp:
+                enviar(f"faltan_partes:{u}:{hoy.isoformat()}", u, f"Partes sin apuntar hoy · {len(faltan)}",
+                       "Montadores con montaje hoy que aún no han apuntado horas:\n\n" + "\n".join(f"• {x}" for x in faltan) +
+                       f"\n\nYa les ha llegado un recordatorio. Seguimiento: {APP}#mismontajes", cliente=False)
+
+    # ---------------- resumen semanal de empresa (lunes a las 8 h, o el día y la hora de avisos_config.resumen_empresa)
+    rcfg = {"dia": 0, "hora": 8, **cfg.get("resumen_empresa", {})}
+    if cfg.get("internos_activo") and rcfg.get("activo", True) and hoy.weekday() == int(rcfg["dia"]) and hora == int(rcfg["hora"]):
+        para_dir = rcfg.get("para") or sorted({u for u, ts in jsn(aj.get("usuarios_tipo"), {}).items() if set(ts) & {"direccion", "consulta"}} | ({dir_email} if dir_email else set()))
+        if para_dir:
+            enviar_resumen_empresa(hoy, lambda u, asunto, cuerpo: enviar(f"empresa:{u}:{hoy.isoformat()}", u, asunto, cuerpo, cliente=False), para_dir)
 
     # limpieza: se guardan 120 días
     corte = (hoy - timedelta(days=120)).isoformat()
