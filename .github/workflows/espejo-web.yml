@@ -26,6 +26,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests beautifulsoup4
       - run: python sync/web_espejo.py
+      - name: Comprobar redirecciones (barra final y alias)
+        run: |
+          for p in /nosotros/ /ca/nosaltres/ /aviso-legal/ /home /nosotros; do printf "%-18s " "$p"; curl -s -o /dev/null -w "%{http_code} → %{redirect_url}\n" "$ERPNEXT_URL$p"; done
       - name: Guardar el manifiesto
         if: always()
         run: |

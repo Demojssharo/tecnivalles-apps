@@ -31,7 +31,11 @@
     var b = f.querySelector('[type=submit]'); if (b) { b.disabled = true; b.dataset.t = b.textContent; b.textContent = 'Enviando…'; }
     tvEnviar({ tipo: f.getAttribute('data-tipo') || 'Llamada', nombre: g('nombre'), telefono: g('telefono'), email: g('email'), poblacion: g('poblacion'),
       notas: [g('notas')].concat(extra).filter(Boolean).join('\n') })
-      .then(function () { f.reset(); aviso(f, /^ca/.test(document.documentElement.lang) ? 'Gràcies! Et trucarem molt aviat per preparar el teu estudi gratuït.' : '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
+      .then(function () {
+        // Medición: el mismo evento que lanzaba Contact Form 7 (para los activadores de Google Tag Manager / Ads que ya existan) y un generate_lead estándar
+        try { var fid = f.getAttribute('data-cf7-id') || ''; f.dispatchEvent(new CustomEvent('wpcf7mailsent', { bubbles: true, detail: { contactFormId: fid, unitTag: f.getAttribute('data-cf7-unit') || '' } }));
+          window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'wpcf7mailsent', formId: fid }, { event: 'generate_lead', form_id: fid, form_tipo: f.getAttribute('data-tipo') || 'Llamada' }); } catch (err) {}
+        f.reset(); aviso(f, /^ca/.test(document.documentElement.lang) ? 'Gràcies! Et trucarem molt aviat per preparar el teu estudi gratuït.' : '¡Gracias! Te llamamos muy pronto para preparar tu estudio gratuito.'); if (window.tvGracias) window.tvGracias(f); })
       .catch(function () { aviso(f, (/^ca/.test(document.documentElement.lang) ? "No s'ha pogut enviar. Truca'ns gratis al " : 'No se ha podido enviar. Llámanos gratis al ') + TEL + '.', true); })
       .then(function () { if (b) { b.disabled = false; b.textContent = b.dataset.t; } });
   });

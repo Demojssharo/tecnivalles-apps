@@ -199,12 +199,21 @@ def limpiar(html, path, rutas):
                 a["href"] = (portada if r == "home" else "/" + r) + (("#" + p.fragment) if p.fragment else "")
             elif dest == "/" and p.fragment:
                 a["href"] = "#" + p.fragment
-    for l in s.find_all("link", rel="canonical"):
-        l["href"] = ORIGEN + path
+    sin_barra = lambda u: u if urlparse(u).path in ("", "/") else u.rstrip("/")
+    for l in s.find_all("link", rel=["canonical", "alternate"]):
+        if l.get("rel") == ["canonical"]:
+            l["href"] = sin_barra(ORIGEN + path)
+        elif HOST in (l.get("href") or "") and l.get("hreflang"):
+            l["href"] = sin_barra(l["href"])
+    for m in s.find_all("meta", attrs={"property": "og:url"}):
+        m["content"] = sin_barra(ORIGEN + path)
     # formularios → solicitud en el ERP
     ren = {"your-name": "nombre", "your-email": "email", "localidad": "poblacion", "ciudad": "poblacion", "your-message": "notas", "your-subject": "notas"}
     for f in s.select("form.wpcf7-form"):
         f["data-tv-form"] = "1"; f["data-tipo"] = "Llamada"; f["action"] = "#"
+        oculto = f.find("input", attrs={"name": "_wpcf7"}); unidad = f.find("input", attrs={"name": "_wpcf7_unit_tag"})
+        if oculto: f["data-cf7-id"] = oculto.get("value", "")
+        if unidad: f["data-cf7-unit"] = unidad.get("value", "")
         if "novalidate" in f.attrs:
             del f["novalidate"]
         acept = 0
@@ -221,7 +230,13 @@ def limpiar(html, path, rutas):
     if not s.find(id="all-symbols"):  # Frappe pinta sus iconos aquí; sin él da un error en la página
         d = s.new_tag("div", id="all-symbols"); d["hidden"] = ""; s.body.insert(0, d)
     sc = s.new_tag("script"); sc.string = COMUN + "\n" + POPUPS; s.body.append(sc)
-    return cambia_archivos(str(s)), (s.title.string.strip() if s.title and s.title.string else ruta_de(path))
+    meta = lambda **a: (s.find("meta", attrs=a) or {}).get("content", "")
+    titulo = s.title.string.strip() if s.title and s.title.string else ruta_de(path)
+    extra = {"descripcion": meta(name="description") or meta(property="og:description"), "imagen": meta(property="og:image")}
+    final = cambia_archivos(str(s))
+    if extra["imagen"] and ASSET.search(extra["imagen"]):
+        extra["imagen"] = cambia_archivos(extra["imagen"])
+    return final, titulo, extra
 
 
 # Ventanas emergentes de Popup Maker («Te llamamos»…) sin su plugin: se abren con sus mismos disparadores.
@@ -239,9 +254,9 @@ LOADER = ("(function(){var e=document.getElementById('tv-pagina');if(!e)return;v
           "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();")
 
 
-def publicar(ruta, titulo, html):
+def publicar(ruta, titulo, html, extra):
     datos = json.dumps(html, ensure_ascii=False).replace("</", "<\\/")
-    doc = {"title": titulo[:140], "meta_title": titulo[:140], "route": ruta, "published": 1, "content_type": "HTML", "full_width": 1, "show_title": 0,
+    doc = {"title": titulo[:140], "meta_title": titulo[:140], "meta_description": (extra.get("descripcion") or "")[:300], "meta_image": extra.get("imagen") or None, "route": ruta, "published": 1, "content_type": "HTML", "full_width": 1, "show_title": 0,
            "main_section_html": f'<style>body{{visibility:hidden}}</style><script type="application/json" id="tv-pagina">{datos}</script>', "javascript": LOADER}
     ya = api("POST", "/api/method/frappe.client.get_list", json={"doctype": "Web Page", "fields": ["name"], "filters": [["route", "=", ruta]], "limit_page_length": 1})["message"]
     if ya:
@@ -258,12 +273,12 @@ def main():
     salida = RAIZ / "web/sitio/paginas"; salida.mkdir(parents=True, exist_ok=True)
     resumen = []
     for path, html in sorted(paginas.items()):
-        final, titulo = limpiar(html, path, rutas)
+        final, titulo, extra = limpiar(html, path, rutas)
         ruta = ruta_de(path)
         (salida / (ruta.replace("/", "__") + ".html")).write_text(final, encoding="utf-8")
         resto = sorted(set(re.findall(r"https?://(?:www\.)?tecnivalles\.com/wp-(?:content|includes)[^\"'\s)]+", final)))
         if not SOLO_DESCARGAR:
-            publicar(ruta, titulo, final)
+            publicar(ruta, titulo, final, extra)
         resumen.append({"ruta": "/" + ruta, "titulo": titulo, "bytes": len(final), "dependencias_wordpress": len(resto)})
         print(f"  ✔ /{ruta} · {titulo} · {len(final) // 1024} KB" + (f" · ✘ {len(resto)} referencias a WordPress" if resto else ""))
         if not SOLO_DESCARGAR:
